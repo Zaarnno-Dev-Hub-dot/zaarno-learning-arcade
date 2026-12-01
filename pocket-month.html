@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Plan a pretend month, make memories, and practice saving. A free offline learning game.">
+<title>Pocket Month — Learning Arcade</title>
+<style>
+:root{color-scheme:light;--paper:#faf2dd;--white:#fffdf7;--ink:#263b39;--muted:#53665d;--green:#1c6151;--mint:#d9ead9;--gold:#f2c15d;--line:#d5d8c6;--red:#a62e2c}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.55 'Trebuchet MS','Segoe UI',sans-serif}button,input{font:inherit}button,a,input{touch-action:manipulation}button{cursor:pointer}button:disabled{cursor:default;opacity:.65}a{color:var(--green);text-underline-offset:4px}::selection{background:var(--gold);color:var(--ink)}:focus-visible{outline:3px solid #a43c16;outline-offset:4px}input{accent-color:var(--green);caret-color:var(--green)}[hidden]{display:none!important}
+.skip{position:absolute;left:12px;top:-80px;padding:12px;background:var(--white);z-index:5}.skip:focus{top:8px}.top{max-width:1160px;margin:auto;padding:20px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}.top a{font-weight:bold}.quiet{border:1px solid var(--ink);border-radius:24px;padding:9px 18px;background:transparent;color:var(--ink);min-height:44px}.quiet:hover{background:var(--mint)}main{max-width:1160px;margin:auto;padding:20px 24px 48px}header{margin-bottom:32px}h1{font-size:clamp(2.6rem,6vw,4.6rem);letter-spacing:-.035em;line-height:1.05;margin:0 0 16px;font-weight:900}h2{font-size:clamp(1.6rem,3vw,2.2rem);line-height:1.2;letter-spacing:-.025em;margin:0 0 18px;text-wrap:balance}h3{font-size:1.05rem;margin:22px 0 8px}p{margin:0 0 18px;max-width:68ch}.lead{font-size:1.15rem;max-width:55ch;color:var(--muted)}.layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:32px;align-items:start}.board{background:var(--white);border:2px solid var(--ink);border-radius:16px;padding:30px;min-width:0}.weekline{display:flex;gap:6px;margin-bottom:24px}.weekline span{flex:1;border-bottom:5px solid var(--line);padding:0 0 7px;font-size:.85rem;color:var(--muted)}.weekline .current{border-color:var(--green);font-weight:bold;color:var(--ink)}.weekline .past{border-color:#86a37e}.small{font-size:.85rem;color:var(--muted)}.button{border:2px solid var(--ink);border-radius:28px;background:var(--gold);color:var(--ink);padding:12px 24px;font-weight:bold;min-height:50px}.button:hover{background:#ffd786}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}.illustration{display:flex;gap:12px;align-items:end;margin:24px 0 28px;height:88px}.coin-stack{display:flex;flex-direction:column-reverse;gap:4px;flex:1}.coin-stack span{display:block;height:15px;border:2px solid var(--ink);border-radius:8px;background:var(--gold)}.coin-stack:nth-child(2) span{background:var(--mint)}.coin-stack:nth-child(3) span{background:#edb198}.aside{padding:6px 0}.aside h2{font-size:1.5rem}.totals{margin:0}.totals div{display:flex;justify-content:space-between;gap:12px;align-items:baseline;border-bottom:1px solid var(--line);padding:12px 0}.totals dt{color:var(--muted)}.totals dd{font-variant-numeric:tabular-nums;font-weight:bold;margin:0;font-size:1.3rem}.goal{margin-top:26px}.goal strong{display:block;font-size:1.05rem}.goal progress{display:block;width:100%;height:15px;margin:10px 0;accent-color:var(--green)}.goal p{font-size:.9rem;color:var(--muted)}.aside .small{margin-top:28px}.budget{display:flex;flex-wrap:wrap;gap:10px 22px;padding:16px 0;margin-bottom:18px;border-block:1px solid var(--line);font-size:.95rem}.budget strong{display:block;font-variant-numeric:tabular-nums;font-size:1.1rem}.budget span:last-child{margin-left:auto}label{font-weight:bold}#save{display:block;width:100%;max-width:240px;border:2px solid var(--ink);border-radius:8px;padding:9px 12px;margin:8px 0}fieldset{border:0;padding:0;margin:24px 0 12px;min-width:0}legend{font-weight:bold;margin-bottom:10px}.choice{display:flex;align-items:flex-start;gap:12px;border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:10px;font-weight:normal;cursor:pointer}.choice:has(input:checked){background:var(--mint);border:2px solid var(--green);padding:13px}.choice input{width:22px;height:22px;flex:none;margin:4px 0}.choice b,.choice small{display:block}.choice small{font-size:.85rem;color:var(--muted);margin-top:3px}.choice .price{margin-left:auto;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:bold}.preview{background:var(--paper);padding:14px 16px;border-radius:8px;margin:16px 0;font-variant-numeric:tabular-nums}.error{color:var(--red);font-weight:bold}.receipt{margin:0}.receipt div{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid var(--line)}.receipt dd{margin:0;font-variant-numeric:tabular-nums;text-align:right}.receipt .total{font-weight:bold;border-top:2px solid var(--ink);border-bottom:0;margin-top:8px}.lesson{margin-top:24px;padding:18px;background:var(--mint);border-radius:10px}.lesson p:last-child{margin:0}.end-number{font-size:2.4rem;font-weight:bold;line-height:1.1;margin-bottom:12px;font-variant-numeric:tabular-nums}.notice{padding:12px 0;font-size:.85rem;color:var(--muted);min-height:48px}.footer{max-width:1160px;padding:0 24px 28px;margin:auto;font-size:.85rem;color:var(--muted)}.confirm{margin-bottom:18px;padding:18px;background:#ffe5cf;border:2px solid var(--ink);border-radius:12px}.confirm p{margin-bottom:10px}.sr{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+@media(max-width:760px){body{font-size:17px}.top{padding:16px}.top a{font-size:.9rem}main{padding:12px 16px 32px}header{margin-bottom:24px}.layout{grid-template-columns:1fr;gap:24px}.board{padding:22px 18px}.aside{padding:0 4px}.totals{display:flex;gap:18px;flex-wrap:wrap}.totals div{display:block;flex:1}.totals dd{font-size:1.15rem}.goal{margin-top:18px}.aside .small{margin-top:16px}.footer{padding-inline:16px}.budget{gap:8px 16px}.choice .price{font-size:.9rem}.choice{gap:10px}.weekline span{font-size:.8rem}}
+@media(prefers-reduced-motion:no-preference){progress{transition:accent-color .2s ease-out}}
+</style>
+</head>
+<body>
+<a class="skip" href="#game">Skip to game</a>
+<nav class="top" aria-label="Game navigation"><a href="index.html">Learning Arcade</a><button type="button" id="restart" class="quiet">Start over</button></nav>
+<main>
+<header><h1>Pocket Month</h1><p class="lead">A little planning. A few surprises. A month of making room for what matters.</p></header>
+<div id="reset-confirm" class="confirm" hidden><p>Start a fresh month? This replaces only this game's saved progress.</p><button id="reset-yes" class="button">Yes, start fresh</button> <button id="reset-no" class="quiet">Keep playing</button></div>
+<div class="layout">
+<section class="board" id="game" tabindex="-1" aria-label="Pocket Month game">
+<div class="weekline" id="weeks" aria-label="Month progress"></div>
+<div id="screen"></div>
+</section>
+<aside class="aside" aria-label="Your month">
+<h2>Your month, on paper</h2>
+<dl class="totals"><div><dt>Cash cushion</dt><dd id="cash">$20.00</dd></div><div><dt>Savings</dt><dd id="savings">$0.00</dd></div><div><dt>Memories</dt><dd id="memories">0</dd></div></dl>
+<div class="goal"><strong id="goal-label">Save $120 by week 4</strong><progress id="goal-progress" max="12000" value="0" aria-labelledby="goal-label"></progress><p id="goal-text">$120.00 to go, plus 6 memories.</p></div>
+<p class="small">All amounts are made-up play money. There are no timers. Read, compare, and take your time. Aim for a 5–10 minute first play.</p>
+<p class="small">Savings earn a <strong>fictional 1% per week</strong> to make the math visible. This is not a real rate or a promise.</p>
+</aside>
+</div>
+<p id="storage" class="notice" role="status"></p>
+<p id="announcement" class="sr" aria-live="polite" aria-atomic="true"></p>
+<noscript>This game needs JavaScript enabled in your browser. It runs locally and does not need an internet connection.</noscript>
+</main>
+<footer class="footer">Paper simulation. Educational only. Not financial advice. No real money, accounts, or live prices. Your game progress stays in this browser.</footer>
+<script>
+/* FINANCE_LOGIC_START */
+/* Pocket Month: deterministic fictional game rules. All amounts are integer cents. */
+(function (root) {
+  'use strict';
+  const GOAL = 12000;
+  const MEMORY_GOAL = 6;
+  const INCOME = 10000;
+  const BILLS = 6000;
+  const RATE_BPS = 100; // A fictional 1% per week, exaggerated for teaching.
+  const TUTORIAL = [
+    { title: 'Give your money a job', text: 'You have $20 in play money. Each week brings $100, then $60 goes to pretend essentials. Divide what remains between savings, an activity, and a cash cushion.' },
+    { title: 'Leave room for surprises', text: 'After your plan, a story choice arrives. Costs come from cash first, then savings if needed. You can always choose a free option. Read the trade-offs before deciding.' },
+    { title: 'Make room for tomorrow and today', text: 'Finish four weeks with at least $120 saved and 6 memories. Savings earn a fictional 1% each week, rounded to the nearest cent. Real rates and real life work differently. Try a plan, read the receipt, then replay.' }
+  ];
+  const ACTIVITIES = [
+    { name: 'Park walk', cost: 0, memories: 1, detail: 'A little fresh air, at no cost.' },
+    { name: 'Shared picnic', cost: 1000, memories: 2, detail: 'Bring a snack and make an afternoon of it.' },
+    { name: 'Movie afternoon', cost: 2500, memories: 3, detail: 'A bigger treat leaves a smaller cushion.' }
+  ];
+  const EVENTS = [
+    { title: 'The bike needs a repair', text: 'Your pretend bike has a flat tire. How will you get around this week?', options: [
+      { name: 'Walk with a friend', cost: 0, memories: 1, lesson: 'A free alternative keeps your cushion intact. In real life, time and access also matter.' },
+      { name: 'Use a repair kit', cost: 1800, memories: 0, lesson: 'An $18 repair fits some plans. Small costs still change what is left.' },
+      { name: 'Choose the full tune-up', cost: 5000, memories: 0, lesson: 'A $50 cost can use up savings when cash is low.' }
+    ] },
+    { title: 'A Saturday invitation', text: 'Friends are planning time together. Pick the version that fits your month.', options: [
+      { name: 'Host a free game day', cost: 0, memories: 2, lesson: 'Good memories do not always need spending.' },
+      { name: 'Bring craft supplies', cost: 1500, memories: 3, lesson: 'A planned treat can fit alongside saving.' },
+      { name: 'Visit the theme park', cost: 4500, memories: 4, lesson: 'A larger experience uses money that cannot also stay saved.' }
+    ] },
+    { title: 'Rain changes the plan', text: 'Your outing gets rained out. There is more than one way to make a good day.', options: [
+      { name: 'Read at the library', cost: 0, memories: 1, lesson: 'Adjusting a plan is a skill, not a failure.' },
+      { name: 'Try a cafe board game', cost: 1200, memories: 2, lesson: 'Compare the new cost with your remaining goal.' },
+      { name: 'Buy an indoor activity set', cost: 3500, memories: 3, lesson: 'A surprise purchase can make next week tighter.' }
+    ] },
+    { title: 'The month-end celebration', text: 'You made it to the last week. How would you like to celebrate?', options: [
+      { name: 'Make a memory scrapbook', cost: 0, memories: 1, lesson: 'Celebrating progress can be free.' },
+      { name: 'Bake with friends', cost: 1000, memories: 2, lesson: 'Look at the goal before spending the last part of your cushion.' },
+      { name: 'Plan a big party', cost: 4000, memories: 4, lesson: 'Choosing one thing means setting aside another. That trade-off is called opportunity cost.' }
+    ] }
+  ];
+  function integer(value, min, max, label) {
+    if (!Number.isSafeInteger(value) || value < min || value > max) throw new RangeError(label);
+    return value;
+  }
+  function interest(cents, bps = RATE_BPS) {
+    integer(cents, 0, 100000000, 'Invalid savings');
+    integer(bps, 0, 10000, 'Invalid rate');
+    return Math.floor((cents * bps + 5000) / 10000);
+  }
+  function initial() {
+    return { phase: 'tutorial', tutorial: 0, week: 0, cash: 2000, savings: 0, memories: 0, receipts: [], reason: '' };
+  }
+  function available(state) { return state.cash + INCOME - BILLS; }
+  function transition(state, action) {
+    if (!action || typeof action !== 'object') throw new TypeError('Choose an action');
+    const next = { ...state, receipts: state.receipts.slice() };
+    if (state.phase === 'tutorial' && action.type === 'tutorial-next') {
+      if (state.tutorial === TUTORIAL.length - 1) next.phase = 'plan';
+      else next.tutorial++;
+    } else if (state.phase === 'plan' && action.type === 'plan') {
+      const activity = ACTIVITIES[integer(action.activity, 0, ACTIVITIES.length - 1, 'Choose an activity')];
+      integer(action.save, 0, available(state), 'Savings must fit this week');
+      if (action.save + activity.cost > available(state)) throw new RangeError('Your plan costs more than you have. Lower savings or choose another activity.');
+      next.cash = available(state) - action.save - activity.cost;
+      next.savings += action.save;
+      next.memories += activity.memories;
+      next.phase = 'event';
+      next.receipts.push({ week: state.week, openingCash: state.cash, openingSavings: state.savings,
+        income: INCOME, bills: BILLS, saved: action.save, activity: activity.name,
+        activityCost: activity.cost, activityMemories: activity.memories });
+    } else if (state.phase === 'event' && action.type === 'choose') {
+      const option = EVENTS[state.week].options[integer(action.option, 0, 2, 'Choose a story option')];
+      if (option.cost > state.cash + state.savings) {
+        next.phase = 'lost';
+        next.reason = `That choice needs ${option.cost - state.cash - state.savings} more cents than your cash and savings together. No money was spent on it.`;
+        next.shortfall = option.cost - state.cash - state.savings;
+        return next;
+      }
+      const withdrawn = Math.max(0, option.cost - state.cash);
+      next.cash = Math.max(0, state.cash - option.cost);
+      next.savings -= withdrawn;
+      const earned = interest(next.savings);
+      next.savings += earned;
+      next.memories += option.memories;
+      next.receipts[next.receipts.length - 1] = { ...next.receipts.at(-1), event: option.name, eventCost: option.cost,
+        withdrawn, earned, closingCash: next.cash, closingSavings: next.savings, lesson: option.lesson };
+      next.phase = 'review';
+    } else if (state.phase === 'review' && action.type === 'next-week') {
+      if (state.week === 3) {
+        next.phase = state.savings >= GOAL && state.memories >= MEMORY_GOAL ? 'won' : 'lost';
+        next.reason = next.phase === 'won' ? 'You made room for your goal and good memories.' : 'The month is complete. Try another mix of saving and activities to reach both goals.';
+      } else {
+        next.week++;
+        next.phase = 'plan';
+      }
+    } else throw new Error('That action is not available now');
+    return next;
+  }
+  function restore(value) {
+    if (!value || value.version !== 1 || !Array.isArray(value.actions) || value.actions.length > 15) throw new Error('Save not recognized');
+    let state = initial();
+    const actions = [];
+    for (const action of value.actions) {
+      state = transition(state, action);
+      // Keep only supported fields; saved input never becomes display text.
+      actions.push(action.type === 'plan' ? { type: action.type, save: action.save, activity: action.activity }
+        : action.type === 'choose' ? { type: action.type, option: action.option } : { type: action.type });
+    }
+    return { state, actions };
+  }
+  const api = { GOAL, MEMORY_GOAL, INCOME, BILLS, RATE_BPS, TUTORIAL, ACTIVITIES, EVENTS, initial, available, interest, transition, restore };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  else root.PocketMonth = api;
+})(globalThis);
+/* FINANCE_LOGIC_END */
+</script>
+<script>
+'use strict';
+const G = PocketMonth;
+const SAVE_KEY = 'learning-arcade-pocket-month-v1';
+let state = G.initial(), actions = [], draft = { save: '30', activity: 1 };
+const $ = (id) => document.getElementById(id);
+const money = (cents) => '$' + (cents / 100).toFixed(2);
+function storageNotice(text) { $('storage').textContent = text; }
+try {
+  const raw = localStorage.getItem(SAVE_KEY);
+  if (raw) {
+    if (raw.length > 8000) throw new Error('Save too large');
+    ({ state, actions } = G.restore(JSON.parse(raw)));
+    storageNotice('Your saved month is back. You can keep playing or start over.');
+  } else storageNotice('Progress saves automatically in this browser.');
+} catch {
+  storageNotice('Saved progress could not be loaded. A fresh month is ready; saving may be unavailable.');
+}
+function persist() {
+  try { localStorage.setItem(SAVE_KEY, JSON.stringify({ version: 1, actions })); storageNotice('Progress saved in this browser.'); }
+  catch { storageNotice('Saving is unavailable in this browser. You can still play; keep this tab open to keep your progress.'); }
+}
+function centsFromInput() {
+  const value = $('save').value.trim();
+  if (!/^\d+(?:\.\d{1,2})?$/.test(value)) throw new Error('Enter a savings amount of zero or more, with at most two decimal places.');
+  const [whole, fraction = ''] = value.split('.');
+  const cents = Number(whole) * 100 + Number(fraction.padEnd(2, '0'));
+  if (!Number.isSafeInteger(cents)) throw new Error('That amount is too large. Use the money available this week.');
+  return cents;
+}
+function dispatch(action) {
+  try {
+    state = G.transition(state, action); actions.push(action); persist();
+    draft = { save: '30', activity: 1 }; render(true);
+  } catch (error) {
+    const errorNode = $('error');
+    if (errorNode) { errorNode.textContent = error.message; errorNode.focus(); }
+    else $('announcement').textContent = error.message;
+  }
+}
+function choiceMarkup(items, name) {
+  return items.map((item, i) => `<label class="choice"><input type="radio" name="${name}" value="${i}" ${i === (name === 'activity' ? draft.activity : 0) ? 'checked' : ''}><span><b>${item.name}</b><small>${item.memories} ${item.memories === 1 ? 'memory' : 'memories'}${item.detail ? ' · ' + item.detail : ''}</small></span><span class="price">${money(item.cost)}</span></label>`).join('');
+}
+function row(label, value, css = '') { return `<div class="${css}"><dt>${label}</dt><dd>${value}</dd></div>`; }
+function render(focus = false) {
+  $('cash').textContent = money(state.cash); $('savings').textContent = money(state.savings); $('memories').textContent = state.memories;
+  $('goal-progress').value = Math.min(state.savings, G.GOAL);
+  $('goal-text').textContent = `${money(Math.max(0, G.GOAL - state.savings))} to go · ${state.memories} of ${G.MEMORY_GOAL} memories collected.`;
+  $('weeks').innerHTML = [0,1,2,3].map(i => `<span class="${i === state.week ? 'current' : i < state.week ? 'past' : ''}" ${i === state.week ? 'aria-current="step"' : ''}>Week ${i + 1}</span>`).join('');
+  const screen = $('screen');
+  if (state.phase === 'tutorial') {
+    const step = G.TUTORIAL[state.tutorial];
+    screen.innerHTML = `<h2 tabindex="-1">${step.title}</h2><p>${step.text}</p><div class="illustration" aria-hidden="true"><div class="coin-stack"><span></span><span></span><span></span></div><div class="coin-stack"><span></span><span></span><span></span><span></span><span></span></div><div class="coin-stack"><span></span><span></span></div></div><p class="small">Quick tutorial · ${state.tutorial + 1} of ${G.TUTORIAL.length}</p><div class="actions"><button class="button" id="tutorial-next">${state.tutorial === 2 ? 'Plan week 1' : 'Next lesson'}</button></div>`;
+    $('tutorial-next').onclick = () => dispatch({ type: 'tutorial-next' });
+  } else if (state.phase === 'plan') {
+    screen.innerHTML = `<h2 tabindex="-1">Plan week ${state.week + 1}</h2><p>Essentials come first. Then choose what to save and how to spend some time.</p><div class="budget"><span>Cash carried in<strong>${money(state.cash)}</strong></span><span>Weekly income<strong>+${money(G.INCOME)}</strong></span><span>Essentials<strong>−${money(G.BILLS)}</strong></span><span>Available to plan<strong>${money(G.available(state))}</strong></span></div><form id="plan-form" novalidate><label for="save">Move to savings ($)</label><input id="save" type="text" inputmode="decimal" autocomplete="off" aria-describedby="save-help error"><p id="save-help" class="small">Keep some cash for the story choice. Savings are available if you need them.</p><fieldset><legend>Choose this week's activity</legend>${choiceMarkup(G.ACTIVITIES, 'activity')}</fieldset><p class="preview" id="preview" aria-live="polite"></p><p id="error" class="error" role="alert" tabindex="-1"></p><button class="button" type="submit">Keep this plan</button></form>`;
+    $('save').value = draft.save;
+    function preview() {
+      draft.save = $('save').value;
+      draft.activity = Number(document.querySelector('input[name="activity"]:checked').value);
+      try {
+        const left = G.available(state) - centsFromInput() - G.ACTIVITIES[draft.activity].cost;
+        $('preview').textContent = left >= 0 ? `Cash left for surprises: ${money(left)}` : `Plan is ${money(-left)} over budget. Lower savings or choose another activity.`;
+      } catch { $('preview').textContent = 'Enter a valid savings amount to preview your cushion.'; }
+    }
+    $('plan-form').oninput = preview;
+    $('plan-form').onsubmit = (event) => { event.preventDefault(); try { dispatch({ type: 'plan', save: centsFromInput(), activity: draft.activity }); } catch (error) { $('error').textContent = error.message; $('error').focus(); } };
+    preview();
+  } else if (state.phase === 'event') {
+    const event = G.EVENTS[state.week];
+    screen.innerHTML = `<h2 tabindex="-1">${event.title}</h2><p>${event.text}</p><p class="small">You have ${money(state.cash)} in cash and ${money(state.savings)} saved. Costs use cash first, then savings. A choice above their combined total ends this attempt.</p><form id="event-form"><fieldset><legend>Choose your next move</legend>${choiceMarkup(event.options, 'event')}</fieldset><button class="button" type="submit">Make this choice</button></form>`;
+    $('event-form').onsubmit = (e) => { e.preventDefault(); dispatch({ type: 'choose', option: Number(document.querySelector('input[name="event"]:checked').value) }); };
+  } else if (state.phase === 'review') {
+    const r = state.receipts.at(-1);
+    screen.innerHTML = `<h2 tabindex="-1">Week ${state.week + 1}, all added up</h2><p>You chose ${r.activity.toLowerCase()} and ${r.event.toLowerCase()}.</p><dl class="receipt">${row('Cash at start', money(r.openingCash))}${row('Income', '+' + money(r.income))}${row('Essentials', '−' + money(r.bills))}${row('Moved into savings', money(r.saved))}${row('Activity cost', '−' + money(r.activityCost))}${row('Story choice cost', '−' + money(r.eventCost))}${row('Taken back from savings', money(r.withdrawn))}${row('Interest: 1% of ' + money(r.closingSavings - r.earned), '+' + money(r.earned))}${row('Cash remaining', money(r.closingCash), 'total')}${row('Savings now', money(r.closingSavings))}</dl><div class="lesson"><strong>What changed?</strong><p>${r.lesson}</p><p class="small">Interest is added after any savings withdrawal. Next week, interest can earn interest too: that is compounding.</p></div><div class="actions"><button class="button" id="next-week">${state.week === 3 ? 'See my month' : 'Plan week ' + (state.week + 2)}</button></div>`;
+    $('next-week').onclick = () => dispatch({ type: 'next-week' });
+  } else {
+    const won = state.phase === 'won';
+    screen.innerHTML = `<h2 tabindex="-1">${won ? 'You made room for both.' : state.shortfall ? 'This plan ran short.' : 'A month of practice.'}</h2><p class="end-number">${money(state.savings)} saved</p><p>${state.memories} memories collected · Goal: $120 saved and 6 memories</p><p>${state.shortfall ? `The last choice needed ${money(state.shortfall)} more than you had. That purchase was not made. Try the free option or leave a bigger cushion.` : state.reason}</p><div class="lesson"><strong>Take it into your next try</strong><p>Saving, spending, and keeping a cushion all use the same money. A plan helps you see those trade-offs before you choose.</p><p class="small">This game gives everyone the same made-up starting point. Real people have different needs and resources; a game score does not measure a person's worth.</p></div><div class="actions"><button class="button" id="play-again">Play another month</button></div>`;
+    $('play-again').onclick = reset;
+  }
+  $('game').dataset.phase = state.phase;
+  if (focus) { screen.querySelector('h2').focus(); $('announcement').textContent = `Week ${state.week + 1}. Cash ${money(state.cash)}. Savings ${money(state.savings)}. ${state.memories} memories.`; }
+}
+function reset() {
+  state = G.initial(); actions = []; draft = { save: '30', activity: 1 };
+  $('reset-confirm').hidden = true; persist(); render(true);
+}
+$('restart').onclick = () => { $('reset-confirm').hidden = false; $('reset-no').focus(); };
+$('reset-no').onclick = () => { $('reset-confirm').hidden = true; $('restart').focus(); };
+$('reset-yes').onclick = reset;
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('reset-confirm').hidden) { $('reset-confirm').hidden = true; $('restart').focus(); } });
+render();
+</script>
+</body>
+</html>
