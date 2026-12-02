@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Match 17 animals to five habitats in four untimed rounds. An offline nature game with hints and animal facts.">
+  <title>Habitat Hunt | Learning Arcade</title>
+  <link rel="icon" href="data:,">
+  <style>
+    :root { color-scheme:light; --paper:#faf5e9; --ink:#253e33; --muted:#4f6658; --leaf:#d8ebbf; --line:#a0af9e; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--paper); color:var(--ink); font:18px/1.5 'Trebuchet MS','Segoe UI',system-ui,sans-serif; }
+    main { max-width:1120px; margin:auto; padding:20px clamp(16px,4vw,40px) 48px; }
+    ::selection { background:#c5df96; color:var(--ink); }
+    :focus-visible { outline:4px solid #8b3c13; outline-offset:4px; }
+    [hidden] { display:none !important; }
+    nav, .stats, .actions { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+    a { color:var(--ink); min-height:48px; display:inline-flex; align-items:center; text-underline-offset:4px; }
+    h1 { font-size:clamp(2.3rem,7vw,4rem); line-height:1.05; margin:24px 0 12px; text-wrap:balance; }
+    h2 { font-size:1.35rem; line-height:1.3; margin:0 0 12px; }
+    h3 { font-size:1.05rem; margin:0 0 6px; }
+    p { margin:8px 0 16px; }
+    header p { max-width:67ch; }
+    .small, .stats { font-size:.9rem; color:var(--muted); }
+    .stats { margin-top:24px; font-variant-numeric:tabular-nums; }
+    progress { display:block; width:100%; height:12px; accent-color:#426537; margin:12px 0 24px; }
+    .board { border-top:2px solid var(--ink); padding-top:24px; }
+    fieldset { border:0; padding:0; margin:0; min-width:0; }
+    legend { font-weight:bold; margin-bottom:12px; }
+    button { min-height:48px; min-width:48px; padding:12px 16px; font:inherit; font-weight:bold; border:2px solid var(--ink); border-radius:12px; color:var(--ink); background:#fffdf7; cursor:pointer; touch-action:manipulation; }
+    button:hover:not(:disabled) { box-shadow:0 4px 10px #253e3326; }
+    button:disabled { cursor:default; }
+    .animals { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:16px; }
+    .animals button[aria-pressed="true"] { background:var(--ink); color:#fffdf7; outline:3px solid #7b965e; outline-offset:2px; }
+    .animals button:disabled { border-style:dashed; border-color:var(--line); background:#e7eddf; color:var(--muted); }
+    .selection-row { display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin:16px 0 24px; }
+    #selection { flex:1 1 280px; margin:0; }
+    .selection-row button { font-size:.9rem; }
+    .selection-row button:disabled, #next:disabled { border-color:var(--line); background:#e8e9df; color:var(--muted); }
+    .habitats { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:12px; }
+    .habitat { text-align:left; min-height:190px; padding:16px 12px; display:flex; flex-direction:column; gap:8px; overflow-wrap:anywhere; }
+    .habitat strong { font-size:1.2rem; }
+    .habitat .clue, .residents { display:block; font-size:.82rem; font-weight:normal; }
+    .residents { margin-top:auto; padding-top:12px; border-top:1px solid #597064; }
+    [data-habitat="ocean"] { background:#d7eaf2; }
+    [data-habitat="forest"] { background:#d8ebbf; }
+    [data-habitat="desert"] { background:#f6e2b8; }
+    [data-habitat="arctic"] { background:#e9edf5; }
+    [data-habitat="grassland"] { background:#ede9b9; }
+    .habitat:disabled { border-style:dashed; }
+    #feedback { min-height:4.5em; margin:20px 0 12px; max-width:75ch; }
+    #next, #restart { background:var(--leaf); }
+    .actions { justify-content:flex-end; }
+    #finish { padding:32px 0; max-width:65ch; }
+    #finish h2 { font-size:2rem; }
+    details { border-top:2px solid var(--ink); margin-top:32px; padding-top:12px; }
+    summary { cursor:pointer; min-height:48px; padding:10px 0; font-weight:bold; }
+    #facts { list-style:none; padding:0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px 32px; }
+    #facts li { padding-bottom:12px; border-bottom:1px solid var(--line); }
+    footer { margin-top:24px; max-width:75ch; }
+    @media (max-width:800px) { .habitats { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+    @media (max-width:520px) { .habitats { grid-template-columns:repeat(2,minmax(0,1fr)); } .habitat { min-height:180px; } #facts { grid-template-columns:1fr; } .animals button { width:100%; } }
+    @media (prefers-reduced-motion:reduce) { *, *::before, *::after { animation:none !important; transition:none !important; scroll-behavior:auto !important; } }
+  </style>
+  <script defer src="games/habitat-hunt/logic.js"></script>
+  <script defer src="games/habitat-hunt/ui.js"></script>
+</head>
+<body>
+<main>
+  <nav aria-label="Game navigation"><a href="index.html">Back to Learning Arcade</a><span class="small">No timer. Room to explore.</span></nav>
+  <header><h1>Habitat Hunt</h1><p>Where would you find these animals? Choose an animal, then tap its best habitat match. Collect a new fact with every match.</p></header>
+  <noscript><p>This game needs JavaScript. Enable it, then reopen this page. No internet connection is needed.</p></noscript>
+  <div id="game" hidden>
+    <div class="stats"><span id="count"></span><span>Four nature expeditions</span></div>
+    <progress id="progress" value="0" max="17" aria-label="Animals placed"></progress>
+    <div id="exercise" class="board">
+      <h2 id="round" tabindex="-1"></h2>
+      <fieldset aria-describedby="controls"><legend>1. Choose an animal</legend><div id="animals" class="animals"></div></fieldset>
+      <div class="selection-row"><p id="selection"></p><button id="hint" type="button" disabled>Give me a hint</button><button id="clear" type="button" disabled>Clear selection</button></div>
+      <fieldset aria-describedby="selection"><legend>2. Choose its habitat</legend>
+        <div class="habitats">
+          <button class="habitat" type="button" data-habitat="ocean" disabled><strong>Ocean</strong><span class="clue">Salt water, waves and reefs</span><span id="residents-ocean" class="residents"></span></button>
+          <button class="habitat" type="button" data-habitat="forest" disabled><strong>Forest</strong><span class="clue">Trees, leaves and shady branches</span><span id="residents-forest" class="residents"></span></button>
+          <button class="habitat" type="button" data-habitat="desert" disabled><strong>Desert</strong><span class="clue">Dry land with very little rain</span><span id="residents-desert" class="residents"></span></button>
+          <button class="habitat" type="button" data-habitat="arctic" disabled><strong>Arctic</strong><span class="clue">The far north: tundra, snow and sea ice</span><span id="residents-arctic" class="residents"></span></button>
+          <button class="habitat" type="button" data-habitat="grassland" disabled><strong>Grassland</strong><span class="clue">Wide, grassy spaces with scattered trees</span><span id="residents-grassland" class="residents"></span></button>
+        </div>
+      </fieldset>
+      <p id="feedback" role="status" aria-live="polite" aria-atomic="true"></p>
+      <div class="actions"><button id="next" type="button" disabled>Next round</button></div>
+    </div>
+    <section id="finish" hidden aria-labelledby="finish-title"><h2 id="finish-title" tabindex="-1">Every animal has a place!</h2><p id="result"></p><button id="restart" type="button">Play again</button></section>
+    <details id="journal"><summary id="journal-count">Your field notes</summary><p id="journal-empty">Place an animal to discover your first fact.</p><ul id="facts"></ul></details>
+    <footer class="small"><p id="controls">Tap an animal, then a habitat. With a keyboard, use Tab and Enter or Space. Escape clears your selection. You can also drag an animal onto a habitat. Hints and retries are always free.</p><p>These are best matches for our hunt. Real animals may use several habitats: sea turtles, for example, swim in the ocean and nest on beaches. Progress lasts until you reload or close this page.</p></footer>
+  </div>
+</main>
+</body>
+</html>
