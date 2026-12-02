@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Build a parade of eight planets and solve four friendly space clues. An offline, untimed learning game.">
+  <title>Planet Parade | Learning Arcade</title>
+  <link rel="icon" href="data:,">
+  <style>
+    :root { color-scheme:dark; --sky:#142c43; --ink:#f5f3df; --soft:#c3d5df; --sun:#ffcf63; --panel:#1c3951; --line:#658397; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--sky); color:var(--ink); font:18px/1.5 'Trebuchet MS','Segoe UI',system-ui,sans-serif; }
+    [hidden] { display:none !important; }
+    ::selection { background:var(--sun); color:var(--sky); }
+    :focus-visible { outline:3px solid var(--sun); outline-offset:5px; }
+    main { max-width:1000px; margin:auto; padding:20px clamp(16px,4vw,40px) 48px; }
+    nav { display:flex; flex-wrap:wrap; gap:12px; justify-content:space-between; align-items:center; }
+    a { min-height:44px; display:inline-flex; align-items:center; color:var(--ink); text-underline-offset:4px; }
+    h1 { font-size:clamp(2.4rem,7vw,4rem); line-height:1.05; margin:32px 0 12px; text-wrap:balance; }
+    h2 { font-size:1.4rem; line-height:1.3; margin:0 0 12px; }
+    p { margin:8px 0; }
+    .intro { max-width:62ch; color:var(--soft); }
+    .route { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; list-style:none; padding:0; margin:28px 0 22px; font-size:.9rem; }
+    .route li { border-bottom:3px solid var(--line); padding-bottom:8px; }
+    .route [aria-current="step"] { border-color:var(--sun); color:var(--sun); font-weight:bold; }
+    .route .done { border-color:#9cddbd; }
+    .stats { display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; color:var(--soft); font-size:.9rem; font-variant-numeric:tabular-nums; }
+    progress { width:100%; height:12px; display:block; margin:10px 0 28px; accent-color:var(--sun); }
+    .question { font-size:clamp(1.5rem,4vw,2rem); line-height:1.3; margin:12px 0; }
+    .board-label { margin:24px 0 8px; font-size:.9rem; color:var(--soft); }
+    .parade { list-style:none; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; padding:0; margin:0 0 24px; }
+    .parade li { border:1px dashed var(--line); padding:12px 8px; font-size:.85rem; overflow-wrap:anywhere; }
+    .parade .placed { background:var(--panel); border:1px solid #9cddbd; color:#c2f4d9; }
+    .parade [aria-current="step"] { border:2px solid var(--sun); }
+    fieldset { border:0; margin:0; padding:0; min-width:0; }
+    legend { margin-bottom:12px; }
+    .choices { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; }
+    button { min-height:48px; min-width:44px; border:2px solid var(--line); border-radius:12px; padding:10px 16px; background:var(--panel); color:var(--ink); font:inherit; font-weight:bold; cursor:pointer; }
+    button:hover:not(:disabled) { background:#345871; }
+    button:disabled { color:#acbfcb; background:#213448; cursor:default; border-color:#476277; }
+    .choices button { display:flex; flex-direction:column; align-items:center; gap:8px; min-height:112px; padding:12px 4px; }
+    .planet { width:32px; height:32px; border-radius:50%; display:block; background:var(--planet); border:2px solid rgba(255,255,255,.55); }
+    .mercury { --planet:#b8b4ad; } .venus { --planet:#e7bd72; } .earth { --planet:#65b5e5; } .mars { --planet:#e68d71; }
+    .jupiter { --planet:#d9aa83; } .saturn { --planet:#e6ce91; } .uranus { --planet:#a3dedd; } .neptune { --planet:#7195eb; }
+    .choices button:disabled .planet { opacity:.5; }
+    .feedback { min-height:4.5em; margin:20px 0 12px; color:var(--ink); }
+    .actions { display:flex; gap:12px; flex-wrap:wrap; margin-bottom:24px; }
+    #next:not(:disabled) { color:var(--sky); background:var(--sun); border-color:var(--sun); }
+    details { border-top:1px solid var(--line); padding-top:16px; margin-top:24px; }
+    summary { min-height:48px; padding:10px 0; cursor:pointer; color:var(--sun); font-weight:bold; }
+    .guide { max-width:68ch; color:var(--soft); }
+    .guide ol { padding-left:28px; columns:2; }
+    .small { color:var(--soft); font-size:.85rem; }
+    #finish { padding:32px 0; max-width:65ch; }
+    #finish h2 { font-size:2rem; color:var(--sun); }
+    @media (max-width:520px) { .choices,.parade { grid-template-columns:repeat(2,minmax(0,1fr)); } .route { gap:8px; font-size:.8rem; } }
+    @media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none !important; transition:none !important; scroll-behavior:auto !important; } }
+  </style>
+  <script defer src="games/planet-parade/logic.js"></script>
+  <script defer src="games/planet-parade/ui.js"></script>
+</head>
+<body>
+<main>
+  <nav aria-label="Game navigation"><a href="index.html">Back to the Arcade</a><span class="small">No timer. Take your time.</span></nav>
+  <h1>Planet Parade</h1>
+  <p class="intro">From little Mercury to faraway Neptune, put the planets in order from the Sun. Then become a planet detective!</p>
+  <noscript><p>This game needs JavaScript. Turn it on to play. You can still explore the planet guide below.</p></noscript>
+  <div id="game" hidden>
+    <ol class="route" aria-label="Four rounds"><li>1. Inner four</li><li>2. Outer four</li><li>3. All eight</li><li>4. Planet clues</li></ol>
+    <div class="stats"><span id="count"></span><span id="score"></span></div>
+    <progress id="progress" value="0" max="20" aria-label="Discoveries completed"></progress>
+    <section id="exercise" aria-labelledby="round-title">
+      <h2 id="round-title"></h2>
+      <p id="instruction" class="intro"></p>
+      <p id="board-label" class="board-label"></p>
+      <ol id="parade" class="parade" aria-labelledby="board-label"></ol>
+      <p id="question" class="question" tabindex="-1"></p>
+      <fieldset aria-describedby="question"><legend>Choose a planet</legend>
+        <div class="choices">
+          <button type="button" data-planet="Saturn"><span class="planet saturn" aria-hidden="true"></span>Saturn</button>
+          <button type="button" data-planet="Earth"><span class="planet earth" aria-hidden="true"></span>Earth</button>
+          <button type="button" data-planet="Neptune"><span class="planet neptune" aria-hidden="true"></span>Neptune</button>
+          <button type="button" data-planet="Venus"><span class="planet venus" aria-hidden="true"></span>Venus</button>
+          <button type="button" data-planet="Jupiter"><span class="planet jupiter" aria-hidden="true"></span>Jupiter</button>
+          <button type="button" data-planet="Mercury"><span class="planet mercury" aria-hidden="true"></span>Mercury</button>
+          <button type="button" data-planet="Uranus"><span class="planet uranus" aria-hidden="true"></span>Uranus</button>
+          <button type="button" data-planet="Mars"><span class="planet mars" aria-hidden="true"></span>Mars</button>
+        </div>
+      </fieldset>
+      <p id="feedback" class="feedback" role="status" aria-live="polite" aria-atomic="true"></p>
+      <div class="actions"><button id="next" type="button" disabled>Next planet</button></div>
+    </section>
+    <section id="finish" aria-labelledby="finish-title" hidden>
+      <h2 id="finish-title" tabindex="-1">The whole solar crew!</h2>
+      <p id="finish-score"></p>
+      <p>You know the order: Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune.</p>
+      <p>Every discovery counts. Ready for another trip?</p>
+    </section>
+    <button id="restart" type="button">Start again</button>
+    <p class="small">Two points for a first try; one after a hint. You can always try again.</p>
+  </div>
+  <details>
+    <summary>Need a hand? Open the planet guide</summary>
+    <div class="guide">
+      <p>The Sun is a star. These are its eight planets, from nearest to farthest:</p>
+      <ol><li>Mercury</li><li>Venus</li><li>Earth</li><li>Mars</li><li>Jupiter</li><li>Saturn</li><li>Uranus</li><li>Neptune</li></ol>
+      <p>Jupiter is biggest. Venus has the hottest surface. Saturn is famous for its bright rings, but Jupiter, Uranus and Neptune have rings too. Mars is the Red Planet.</p>
+      <p>Pluto is a dwarf planet. Planet circles here are symbols: their sizes, colors and spacing are simplified.</p>
+      <p>Tap or click a planet. With a keyboard, use Tab to move and Enter or Space to choose. Use the Next button after a correct choice.</p>
+    </div>
+  </details>
+</main>
+</body>
+</html>
