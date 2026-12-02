@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Match musical note values and count beats in four untimed, visual-only levels.">
+  <title>Rhythm Reader | Learning Arcade</title>
+  <link rel="icon" href="data:,">
+  <style>
+    :root { color-scheme:light; --paper:#fff5df; --ink:#263c39; --muted:#4e625b; --green:#27604c; --gold:#f6ce70; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--paper); color:var(--ink); font:18px/1.5 'Trebuchet MS','Segoe UI',system-ui,sans-serif; }
+    [hidden] { display:none !important; }
+    ::selection { background:var(--gold); color:var(--ink); }
+    :focus-visible { outline:4px solid #145ab0; outline-offset:4px; }
+    main { max-width:1000px; padding:20px clamp(16px,4vw,40px) 48px; margin:auto; }
+    nav { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+    a { color:var(--ink); min-height:48px; display:inline-flex; align-items:center; text-underline-offset:4px; }
+    h1 { font-size:clamp(2rem,7vw,3.5rem); line-height:1.1; margin:26px 0 12px; text-wrap:balance; }
+    h2 { font-size:1.35rem; margin:0 0 12px; line-height:1.3; }
+    p { margin:10px 0; }
+    .intro { max-width:65ch; color:var(--muted); }
+    .route { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; list-style:none; padding:0; margin:26px 0; }
+    .route li { font-size:.85rem; border-bottom:4px solid #b5c2b4; padding:8px 0; }
+    .route li[aria-current="step"] { font-weight:bold; border-color:var(--ink); }
+    .route .done { border-color:var(--green); }
+    .sheet { background:#fffdf6; border:2px solid var(--ink); border-radius:16px; padding:clamp(16px,4vw,30px); }
+    .stats { display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; color:var(--muted); font-size:.9rem; font-variant-numeric:tabular-nums; }
+    progress { display:block; width:100%; height:12px; margin:12px 0 24px; accent-color:var(--green); }
+    #hint { color:var(--muted); }
+    #prompt { font-size:clamp(1.25rem,3vw,1.7rem); font-weight:bold; margin-top:20px; }
+    .bar { display:flex; flex-wrap:wrap; justify-content:center; align-items:stretch; gap:12px; border-inline:3px solid var(--ink); padding:12px; margin:22px 0; background:#f3f0e3; }
+    .note-tile { display:flex; flex-direction:column; align-items:center; justify-content:center; min-width:88px; padding:4px; }
+    .notation { display:block; width:48px; height:64px; position:relative; color:var(--ink); }
+    .head { position:absolute; width:24px; height:17px; border:3px solid currentColor; border-radius:50%; transform:rotate(-18deg); bottom:8px; left:5px; }
+    .stem { position:absolute; width:3px; height:46px; background:currentColor; right:19px; bottom:16px; }
+    .quarter .head, .eighth .head { background:currentColor; }
+    .whole .stem { display:none; }
+    .whole .head { transform:none; width:28px; left:10px; }
+    .flag { display:none; }
+    .eighth .flag { display:block; position:absolute; width:17px; height:26px; border-right:6px solid currentColor; border-radius:0 80% 70% 0; top:2px; left:27px; }
+    .note-name { font-weight:bold; font-size:.85rem; }
+    .duration { display:flex; gap:2px; margin-top:8px; }
+    .half-beat { display:block; width:9px; height:12px; background:var(--green); }
+    .half-beat:nth-child(even) { margin-right:3px; }
+    .duration-label { font-size:.8rem; color:var(--muted); margin-top:4px; }
+    .missing { display:flex; align-items:center; justify-content:center; min-width:88px; min-height:100px; font-size:3rem; background:var(--gold); border:2px dashed var(--ink); border-radius:12px; }
+    fieldset { min-width:0; border:0; padding:0; margin:0; }
+    legend { font-size:1rem; margin-bottom:10px; }
+    .choices { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+    button { min-height:48px; min-width:48px; padding:12px; font:inherit; font-weight:bold; color:var(--ink); background:white; border:2px solid var(--ink); border-radius:12px; cursor:pointer; }
+    button:hover:not(:disabled) { background:#f9e8b9; }
+    button:disabled { color:var(--muted); background:#e9e9df; border-color:#a5b1a7; cursor:default; }
+    .feedback { min-height:4.5em; margin:20px 0 12px; }
+    #next { background:var(--gold); }
+    #next:disabled { background:#e9e9df; }
+    .guide { margin:28px 0 0; }
+    #note-guide { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; border-block:1px solid #9bac9c; padding:16px 0; }
+    .small { font-size:.85rem; color:var(--muted); }
+    #finish { text-align:center; padding:30px 8px; }
+    #finish h2 { font-size:2rem; }
+    @media (max-width:520px) { .route, #note-guide { grid-template-columns:repeat(2,minmax(0,1fr)); } .bar { gap:8px; padding:8px; } }
+    @media (prefers-reduced-motion:reduce) { *, *::before, *::after { animation:none !important; transition:none !important; scroll-behavior:auto !important; } }
+  </style>
+  <script defer src="games/rhythm-reader/logic.js"></script>
+  <script defer src="games/rhythm-reader/ui.js"></script>
+</head>
+<body>
+<main>
+  <nav aria-label="Game navigation"><a href="index.html">Back to Learning Arcade</a><span class="small">No sound. No timer. Just you and the beat.</span></nav>
+  <header><h1>Rhythm Reader</h1><p class="intro">Long notes, short notes, and little pieces of a beat. Match their lengths, count a rhythm, then finish a four-beat bar.</p><p><strong>In this game, a quarter note equals 1 beat.</strong> An eighth note is half a beat (0.5).</p></header>
+  <noscript><p>Enable JavaScript and reopen this page to play. No internet connection is needed.</p></noscript>
+  <div id="game" hidden>
+    <ol class="route" aria-label="Four levels"><li>1. Meet the notes</li><li>2. Count the beats</li><li>3. Make four beats</li><li>4. Read the rhythm</li></ol>
+    <section class="sheet" aria-label="Rhythm practice">
+      <div class="stats"><span id="count"></span><span id="score"></span></div>
+      <progress id="progress" value="0" max="16" aria-label="Challenges completed"></progress>
+      <div id="exercise">
+        <h2 id="round"></h2><p id="hint"></p>
+        <p id="prompt" tabindex="-1"></p>
+        <div id="bar" class="bar" role="group" aria-label="Notes in reading order"></div>
+        <fieldset aria-describedby="prompt hint"><legend id="legend">Choose an answer</legend><div id="choices" class="choices"></div></fieldset>
+        <p id="feedback" class="feedback" role="status" aria-live="polite" aria-atomic="true"></p>
+        <button type="button" id="next" disabled>Next challenge</button>
+      </div>
+      <div id="finish" hidden><h2 id="finish-title" tabindex="-1">You read the rhythm!</h2><p>All 16 challenges complete.</p><p id="result"></p><button type="button" id="restart">Play again</button></div>
+    </section>
+    <aside class="guide" aria-labelledby="guide-title"><h2 id="guide-title">Your note guide</h2><p>Each small green box is half a beat. Two boxes make one beat.</p><div id="note-guide"></div></aside>
+    <p class="small">Use Tab to reach a button, then Enter or Space to choose. Earn 2 points on your first try or 1 after practice. You can always try again. Progress lasts until you close or reload the page.</p>
+  </div>
+</main>
+</body>
+</html>
