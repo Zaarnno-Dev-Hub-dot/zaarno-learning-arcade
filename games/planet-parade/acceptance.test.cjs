@@ -11,6 +11,8 @@ const logic = fs.readFileSync(path.join(__dirname, 'logic.js'), 'utf8');
 const ui = fs.readFileSync(path.join(__dirname, 'ui.js'), 'utf8');
 const order = ['Mercury', 'Venus', 'Earth', 'Mars', 'Jupiter', 'Saturn', 'Uranus', 'Neptune'];
 const answers = [...order, ...order, 'Jupiter', 'Venus', 'Saturn', 'Mars'];
+const routeMarkup = html.match(/<ol class="route"[^>]*>([\s\S]*?)<\/ol>/)?.[1] || '';
+const routeLabels = [...routeMarkup.matchAll(/<li>([^<]+)<\/li>/g)].map(m => m[1]);
 
 test('local classic scripts load in order; no network, storage or unsafe DOM APIs', () => {
   const scripts = [...html.matchAll(/<script\s+defer\s+src="([^"]+)"><\/script>/g)].map(m => m[1]);
@@ -26,6 +28,7 @@ test('local classic scripts load in order; no network, storage or unsafe DOM API
 });
 
 test('native keyboard controls, touch sizes, feedback, guide and motion preference exist', () => {
+  assert.deepEqual(routeLabels, ['1. Inner four', '2. Outer four', '3. All eight', '4. Planet clues']);
   const names = [...html.matchAll(/<button type="button" data-planet="([^"]+)">/g)].map(m => m[1]);
   assert.deepEqual(names.slice().sort(), order.slice().sort());
   for (const name of names) assert.match(html, new RegExp(`</span>${name}</button>`));
@@ -78,7 +81,7 @@ function mount() {
     nodes.set(id, new Element());
   }
   const buttons = [...html.matchAll(/data-planet="([^"]+)"/g)].map(m => Object.assign(new Element(), { dataset:{ planet:m[1] } }));
-  const rounds = Array.from({ length:4 }, () => new Element());
+  const rounds = routeLabels.map(textContent => Object.assign(new Element(), { textContent }));
   const context = vm.createContext({ document:{
     getElementById(id) { assert.ok(nodes.has(id), `missing DOM id: ${id}`); return nodes.get(id); },
     createElement(tag) { assert.equal(tag, 'li'); return new Element(); },
