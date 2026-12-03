@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Pick word fruit to learn antonyms and synonyms in four untimed orchard levels. Play offline with hints and reveals.">
+  <title>Opposites Orchard | Learning Arcade</title>
+  <link rel="icon" href="data:,">
+  <style>
+    :root { color-scheme:light; --paper:#fff6df; --ink:#253d2b; --muted:#4d624d; --leaf:#305b3c; --apple:#ffd0b4; --pear:#f5e38d; --bark:#805331; }
+    * { box-sizing:border-box; }
+    body { margin:0; color:var(--ink); background:var(--paper); font:18px/1.5 'Trebuchet MS','Segoe UI',system-ui,sans-serif; }
+    ::selection { background:#f5c26a; color:var(--ink); }
+    :focus-visible { outline:4px solid #174db0; outline-offset:5px; }
+    [hidden] { display:none !important; }
+    main { max-width:960px; margin:auto; padding:20px clamp(16px,4vw,40px) 48px; }
+    nav,.stats,.actions { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+    a { display:inline-flex; align-items:center; min-height:44px; color:var(--ink); text-underline-offset:4px; }
+    h1 { font-size:clamp(2.3rem,7vw,3.5rem); line-height:1.1; margin:28px 0 12px; text-wrap:balance; }
+    h2 { font-size:1.35rem; margin:0 0 10px; }
+    p { margin:10px 0; }
+    .intro { max-width:65ch; color:var(--muted); }
+    .small,.stats { font-size:.9rem; color:var(--muted); }
+    .stats { font-variant-numeric:tabular-nums; }
+    .route { display:grid; grid-template-columns:repeat(4,1fr); list-style:none; gap:12px; padding:0; margin:28px 0 20px; }
+    .route li { border-bottom:4px solid #b8c7a2; padding:8px 0; font-size:.85rem; }
+    .route li[aria-current="step"] { border-color:var(--ink); font-weight:bold; }
+    .route li.done { border-color:#537323; }
+    progress { display:block; width:100%; height:12px; accent-color:var(--leaf); margin:10px 0 22px; }
+    .prompt { padding:18px 0 8px; text-align:center; }
+    #relation { font-weight:bold; }
+    #target { font-size:clamp(2rem,6vw,3rem); margin:8px 0; line-height:1.2; }
+    #context { color:var(--muted); }
+    fieldset { border:0; min-width:0; padding:0; margin:0; }
+    legend { width:100%; text-align:center; padding:0 0 12px; }
+    .tree { position:relative; padding-bottom:45px; }
+    .tree::after { content:''; position:absolute; bottom:0; left:calc(50% - 22px); width:44px; height:64px; background:var(--bark); border-radius:0 0 7px 7px; z-index:-1; }
+    .tree { isolation:isolate; }
+    .canopy { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); align-items:center; gap:26px; background:var(--leaf); border-radius:80px 95px 60px 70px; padding:42px clamp(20px,5vw,50px) 28px; }
+    button { min-height:48px; padding:10px 18px; font:inherit; font-weight:bold; color:var(--ink); background:#fffdf5; border:2px solid var(--ink); border-radius:12px; cursor:pointer; }
+    button:hover:not(:disabled) { background:#f5e38d; }
+    button:disabled { cursor:default; color:#52604e; background:#e3e7d8; border-color:#728268; }
+    .fruit { position:relative; min-height:104px; padding:18px 8px; background:var(--apple); border:3px solid #632d1b; border-radius:42% 42% 40% 40%; overflow-wrap:anywhere; font-size:clamp(1rem,2.5vw,1.3rem); transition:transform .15s ease-out; }
+    .fruit::before { content:''; position:absolute; width:8px; height:20px; left:calc(50% - 4px); top:-20px; background:#f5e38d; border-radius:3px; transform:rotate(12deg); }
+    .fruit:hover:not(:disabled) { transform:translateY(-3px); background:#ffe3cb; }
+    .fruit:focus-visible { outline-color:#fff; }
+    .canopy[data-kind="synonym"] .fruit { background:var(--pear); border-radius:45% 45% 32% 32%; }
+    .fruit:disabled { opacity:1; }
+    .fruit[data-answer="true"] { border:5px double #253d2b; background:#fffdf5; }
+    .canopy[data-kind="synonym"] .fruit[data-answer="true"] { background:#fffdf5; }
+    .fruit[data-picked="true"] { border-style:dashed; }
+    #basket { text-align:center; min-height:1.5em; margin:12px 0; font-weight:bold; }
+    .feedback { min-height:3em; margin:16px 0 10px; }
+    #hint-text { padding:12px 16px; background:#e5edc9; border-radius:12px; }
+    .actions { justify-content:flex-start; }
+    #next { margin-left:auto; background:var(--pear); }
+    #next:disabled { background:#e3e7d8; }
+    .guide { border-top:2px solid #b8c7a2; margin-top:28px; padding-top:20px; }
+    #finish { text-align:center; padding:40px 0; }
+    #finish h2 { font-size:2rem; }
+    @media (max-width:520px) { .route { grid-template-columns:repeat(2,1fr); } .canopy { grid-template-columns:repeat(2,minmax(0,1fr)); gap:28px 18px; padding:34px 18px 22px; border-radius:50px; } .fruit:last-child { grid-column:1 / -1; width:65%; justify-self:center; } #next { margin-left:0; } }
+    @media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none !important; transition:none !important; scroll-behavior:auto !important; } .fruit:hover:not(:disabled) { transform:none; } }
+  </style>
+  <script defer src="games/opposites-orchard/logic.js"></script>
+  <script defer src="games/opposites-orchard/ui.js"></script>
+</head>
+<body>
+<main>
+  <nav aria-label="Game navigation"><a href="index.html">Back to Learning Arcade</a><span class="small">No timer. Room to grow.</span></nav>
+  <header><h1>Opposites Orchard</h1><p class="intro">Some words are opposites. Others are nearly alike. Read the sentence, then pick the word fruit that makes the right pair.</p></header>
+  <noscript><p>This game needs JavaScript. Enable it and reopen the page. No internet connection is needed.</p></noscript>
+  <div id="game" hidden>
+    <ol class="route" aria-label="Four levels"><li>1. Opposite apples</li><li>2. Similar pears</li><li>3. Two kinds of fruit</li><li>4. Harvest challenge</li></ol>
+    <section aria-label="Word orchard">
+      <div class="stats"><span id="count"></span><span id="score"></span></div>
+      <progress id="progress" max="16" value="0" aria-label="Word pairs completed"></progress>
+      <div id="exercise">
+        <h2 id="level"></h2>
+        <div class="prompt" id="prompt" tabindex="-1" aria-labelledby="relation target" aria-describedby="context">
+          <p id="relation"></p><p id="target"></p><p id="context"></p>
+        </div>
+        <fieldset aria-describedby="context"><legend id="pick-instruction">Pick one fruit to make a word pair.</legend>
+          <div class="tree"><div class="canopy" id="canopy" data-kind="antonym">
+            <button type="button" class="fruit" data-choice="0"></button>
+            <button type="button" class="fruit" data-choice="1"></button>
+            <button type="button" class="fruit" data-choice="2"></button>
+          </div></div>
+        </fieldset>
+        <p id="basket">Your basket is ready.</p>
+        <p id="hint-text" hidden></p>
+        <p id="feedback" class="feedback" role="status" aria-live="polite" aria-atomic="true"></p>
+        <div class="actions"><button type="button" id="hint">Hint</button><button type="button" id="reveal">Reveal pair</button><button type="button" id="next" disabled>Next pair</button></div>
+      </div>
+      <div id="finish" hidden><h2 id="finish-title" tabindex="-1">Your orchard is harvested!</h2><p>You explored 16 word pairs.</p><p id="result"></p><button type="button" id="restart">Play again</button></div>
+    </section>
+    <aside class="guide" aria-label="Word guide"><h2>Two ways words can go together</h2><p><strong>Antonyms</strong> have opposite meanings, like day and night.</p><p><strong>Synonyms</strong> have the same or nearly the same meaning, like gift and present. The sentence helps you choose the right meaning.</p></aside>
+    <p class="small">Use Tab to reach a fruit or button, then Enter or Space to pick. Earn 2 points on your first try, or 1 after a retry. Hints are free. Revealed pairs earn 0 points and still help you learn. Progress lasts while this page is open.</p>
+  </div>
+</main>
+</body>
+</html>
