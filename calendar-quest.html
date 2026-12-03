@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Explore weekdays, months, story seasons and a calendar grid in four untimed rounds. Play offline.">
+  <title>Calendar Quest | Learning Arcade</title>
+  <link rel="icon" href="data:,">
+  <style>
+    :root { color-scheme:light; --paper:#fdf3dc; --ink:#2f2a4a; --muted:#655d80; --gold:#f2b84b; --leaf:#c4eae1; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--paper); color:var(--ink); font:18px/1.5 'Trebuchet MS','Segoe UI',system-ui,sans-serif; }
+    [hidden] { display:none !important; }
+    ::selection { background:var(--gold); color:var(--ink); }
+    :focus-visible { outline:4px solid #175fb2; outline-offset:4px; }
+    main { max-width:1120px; margin:auto; padding:20px clamp(16px,4vw,40px) 48px; }
+    nav { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
+    a { color:var(--ink); min-height:44px; display:inline-flex; align-items:center; text-underline-offset:4px; }
+    h1 { font-size:clamp(2rem,7vw,3.5rem); line-height:1.1; margin:28px 0 12px; text-wrap:balance; }
+    h2 { font-size:1.3rem; line-height:1.3; margin:0 0 12px; }
+    p { margin:10px 0; }
+    .intro { max-width:65ch; }
+    .small, .hint { color:var(--muted); font-size:.9rem; }
+    .story-rule { padding:14px 0; border-block:2px solid var(--ink); margin-top:24px; }
+    .route { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; list-style:none; padding:0; margin:24px 0; }
+    .route li { border-bottom:4px solid #b9b0ca; padding-bottom:8px; font-size:.85rem; }
+    .route li[aria-current="step"] { border-color:var(--ink); font-weight:bold; }
+    .route li.done { border-color:#23705b; }
+    .sheet { border:3px solid var(--ink); border-radius:16px; padding:clamp(16px,3vw,28px); background:#fffaf0; }
+    .stats { display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; font-size:.9rem; font-variant-numeric:tabular-nums; }
+    progress { display:block; width:100%; height:12px; accent-color:#23705b; margin:12px 0 24px; }
+    .play-area { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:32px; align-items:start; }
+    .question { font-size:clamp(1.4rem,3vw,1.8rem); line-height:1.4; margin:18px 0; min-height:3em; }
+    fieldset { min-width:0; border:0; margin:0; padding:0; }
+    legend { margin-bottom:12px; }
+    .choices { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+    button { min-width:48px; min-height:48px; padding:12px 8px; border:2px solid var(--ink); border-radius:12px; background:white; color:var(--ink); font:inherit; font-weight:bold; cursor:pointer; overflow-wrap:anywhere; }
+    button:hover:not(:disabled) { background:#ffe5a1; }
+    button:disabled { background:#eee8dc; color:#655d80; border-color:#b9b0ca; cursor:default; }
+    #next { background:var(--gold); }
+    #next:disabled { background:#eee8dc; }
+    .feedback { min-height:6em; margin:20px 0 12px; }
+    .calendar { width:100%; border-collapse:collapse; table-layout:fixed; font-variant-numeric:tabular-nums; }
+    caption { text-align:left; font-size:1.3rem; font-weight:bold; padding:0 0 12px; }
+    th { background:var(--leaf); font-size:.8rem; padding:10px 0; }
+    td { text-align:center; height:48px; border-bottom:1px solid #c4bda9; }
+    .target-date { background:#ffe5a1; font-weight:bold; outline:2px solid var(--ink); outline-offset:-3px; }
+    abbr { text-decoration:none; }
+    .weekdays { padding:0; list-style:none; display:flex; flex-wrap:wrap; gap:8px 16px; font-size:.9rem; }
+    .guide { margin-top:28px; padding:24px 0; border-top:2px solid var(--ink); }
+    .seasons { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px 24px; }
+    .seasons p { margin:0; }
+    #finish { padding:28px 0; }
+    #finish h2 { font-size:2rem; }
+    @media (max-width:760px) { .play-area { grid-template-columns:1fr; } .calendar-panel { grid-row:1; } .question, .feedback { min-height:0; } }
+    @media (max-width:520px) { .route { grid-template-columns:repeat(2,1fr); } .seasons { grid-template-columns:1fr; } .choices { gap:8px; } }
+    @media (prefers-reduced-motion:reduce) { *, *::before, *::after { animation:none !important; transition:none !important; scroll-behavior:auto !important; } }
+  </style>
+  <script defer src="games/calendar-quest/logic.js"></script>
+  <script defer src="games/calendar-quest/ui.js"></script>
+</head>
+<body>
+<main>
+  <nav aria-label="Game navigation"><a href="index.html">Back to Learning Arcade</a><span class="small">No timer. Take your time.</span></nav>
+  <header><h1>Calendar Quest</h1><p class="intro">Take a trip around Story Island. Follow the days, cross the months, explore the seasons, and find your way around a calendar.</p></header>
+  <p class="story-rule"><strong>A made-up calendar:</strong> Every month has 28 days and starts on Wednesday. Weeks are shown Monday first. This is Story Year 1, not a real year. Real months can have 28, 29, 30 or 31 days and start on different weekdays.</p>
+  <noscript><p>This game needs JavaScript. Enable it and reopen this page. No internet connection is needed.</p></noscript>
+  <div id="game" hidden>
+    <ol class="route" aria-label="Four rounds"><li>1. Weekday trail</li><li>2. Month bridge</li><li>3. Season grove</li><li>4. Calendar lookout</li></ol>
+    <section class="sheet" aria-label="Calendar practice">
+      <div class="stats"><span id="count"></span><span id="score"></span></div>
+      <progress id="progress" value="0" max="16" aria-label="Stops completed"></progress>
+      <div id="exercise" class="play-area">
+        <div>
+          <h2 id="round"></h2>
+          <p id="hint" class="hint"></p>
+          <p id="question" class="question" tabindex="-1"></p>
+          <fieldset aria-describedby="question hint"><legend>Choose your answer</legend><div class="choices">
+            <button type="button" data-choice="0"></button>
+            <button type="button" data-choice="1"></button>
+            <button type="button" data-choice="2"></button>
+            <button type="button" data-choice="3"></button>
+          </div></fieldset>
+          <p id="feedback" class="feedback" role="status" aria-live="polite" aria-atomic="true"></p>
+          <button type="button" id="next" disabled>Next stop</button>
+        </div>
+        <aside class="calendar-panel" aria-label="Story calendar reference">
+          <table class="calendar" aria-describedby="grid-help">
+            <caption id="calendar-title">Story April - Year 1</caption>
+            <thead><tr>
+              <th scope="col"><abbr title="Monday">Mon</abbr></th><th scope="col"><abbr title="Tuesday">Tue</abbr></th><th scope="col"><abbr title="Wednesday">Wed</abbr></th><th scope="col"><abbr title="Thursday">Thu</abbr></th><th scope="col"><abbr title="Friday">Fri</abbr></th><th scope="col"><abbr title="Saturday">Sat</abbr></th><th scope="col"><abbr title="Sunday">Sun</abbr></th>
+            </tr></thead><tbody id="calendar-body"></tbody>
+          </table>
+          <p id="grid-help" class="small">Read across a row to follow the dates. Read up a column to find the weekday. Empty spaces are outside this month.</p>
+        </aside>
+      </div>
+      <div id="finish" hidden><h2 id="finish-title" tabindex="-1">Quest complete!</h2><p id="result"></p><p>Try finding today's date on a real calendar with a grown-up.</p><button type="button" id="restart">Play again</button></div>
+    </section>
+    <aside class="guide" aria-label="Calendar field guide">
+      <h2>Your field guide</h2>
+      <ol class="weekdays" aria-label="Weekdays in order"><li>Monday</li><li>Tuesday</li><li>Wednesday</li><li>Thursday</li><li>Friday</li><li>Saturday</li><li>Sunday</li></ol>
+      <p><strong>Months in order:</strong> January, February, March, April, May, June, July, August, September, October, November, December.</p>
+      <p><strong>Story Island's seasons:</strong> These are our story rules. Seasons differ around the real world.</p>
+      <div class="seasons"><p><strong>Winter:</strong> December, January, February</p><p><strong>Spring:</strong> March, April, May</p><p><strong>Summer:</strong> June, July, August</p><p><strong>Autumn:</strong> September, October, November</p></div>
+    </aside>
+    <p class="small">Use Tab to reach a button, then Enter or Space to choose. Earn 2 points on your first try or 1 after practice. You can always try again. Progress stays only while this page is open.</p>
+  </div>
+</main>
+</body>
+</html>
