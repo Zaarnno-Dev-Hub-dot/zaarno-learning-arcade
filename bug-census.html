@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Record pretend bug sightings, build tally charts and read bar graphs in four untimed surveys.">
+  <title>Bug Census | Learning Arcade</title>
+  <link rel="icon" href="data:,">
+  <style>
+    :root { color-scheme:light; --paper:#f8f5e7; --ink:#203b32; --muted:#4e6257; --green:#265c48; --gold:#f4ce68; --line:#b3c1af; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--paper); color:var(--ink); font:18px/1.5 'Trebuchet MS','Segoe UI',system-ui,sans-serif; }
+    [hidden] { display:none !important; }
+    ::selection { background:var(--gold); color:var(--ink); }
+    :focus-visible { outline:4px solid #235eb2; outline-offset:4px; }
+    main { max-width:1040px; margin:auto; padding:20px clamp(16px,4vw,40px) 48px; }
+    nav, .stats, .actions { display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between; }
+    a { color:var(--ink); text-underline-offset:4px; display:inline-flex; align-items:center; min-height:44px; }
+    h1 { font-size:clamp(2.4rem,7vw,4rem); line-height:1.05; margin:24px 0 12px; text-wrap:balance; }
+    h2 { font-size:1.45rem; line-height:1.3; margin:0 0 12px; }
+    h3 { font-size:1.1rem; margin:24px 0 8px; }
+    p { margin:8px 0 16px; }
+    .intro { max-width:65ch; }
+    .small, .stats { color:var(--muted); font-size:.9rem; }
+    .route { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); padding:0; margin:24px 0; gap:12px; list-style:none; }
+    .route li { border-bottom:4px solid var(--line); padding-bottom:8px; font-size:.9rem; }
+    .route li[aria-current="step"] { font-weight:bold; border-color:var(--ink); }
+    .route li.done { border-color:var(--green); }
+    progress { display:block; width:100%; height:12px; accent-color:var(--green); margin:10px 0 22px; }
+    .sheet { background:#fffef8; border:2px solid var(--ink); border-radius:16px; padding:clamp(16px,3vw,28px); }
+    .survey { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.25fr); gap:32px; }
+    .sighting { margin:20px 0; padding:20px 0; border-block:2px solid var(--line); }
+    #sighting-name { font-size:2rem; margin:6px 0; }
+    #sighting-clue { color:var(--muted); margin-bottom:0; }
+    fieldset { border:0; padding:0; margin:0; min-width:0; }
+    legend { font-weight:bold; margin-bottom:10px; }
+    .choices { display:grid; gap:10px; }
+    button { min-height:48px; min-width:48px; padding:10px 14px; font:inherit; font-weight:bold; color:var(--ink); border:2px solid var(--ink); border-radius:12px; background:white; cursor:pointer; }
+    button:hover:not(:disabled) { background:#e2edda; }
+    button:disabled { background:#eceee5; border-color:var(--line); color:var(--muted); cursor:default; }
+    #next { background:var(--gold); width:100%; margin-top:14px; }
+    #next:disabled { background:#eceee5; }
+    table { border-collapse:collapse; width:100%; font-variant-numeric:tabular-nums; }
+    caption { text-align:left; font-weight:bold; font-size:1.1rem; margin-bottom:8px; }
+    th, td { text-align:left; padding:10px 4px; border-bottom:1px solid var(--line); }
+    thead th { font-size:.85rem; }
+    tbody th { font-size:.9rem; }
+    td:last-child { text-align:right; font-weight:bold; }
+    .tally-group { display:inline-block; position:relative; font:1.25rem/1.4 monospace; letter-spacing:1px; margin-right:8px; white-space:nowrap; }
+    .tally-five::after { content:''; position:absolute; left:-2px; top:50%; width:100%; border-top:2px solid currentColor; transform:rotate(-25deg); }
+    .graph { margin-top:24px; }
+    .bar-row { display:grid; grid-template-columns:6rem minmax(0,1fr); align-items:center; gap:8px; margin:10px 0; }
+    .bar-label { font-size:.85rem; }
+    .bar { display:grid; grid-template-columns:repeat(10,minmax(0,1fr)); gap:2px; min-height:26px; }
+    .bar-cell { border:1px solid var(--line); }
+    .bar-cell.filled { background:var(--green); border-color:var(--green); }
+    .scale { margin-left:calc(6rem + 8px); display:flex; justify-content:space-between; font-size:.85rem; font-variant-numeric:tabular-nums; }
+    .feedback { min-height:3em; margin:20px 0 0; }
+    .guide { border-top:2px solid var(--line); margin-top:28px; padding-top:20px; }
+    #finish { text-align:center; padding:32px 8px; }
+    #finish h2 { font-size:2rem; }
+    @media (max-width:720px) { .survey { grid-template-columns:1fr; gap:24px; } .route { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+    @media (prefers-reduced-motion:reduce) { *, *::before, *::after { animation:none !important; transition:none !important; scroll-behavior:auto !important; } }
+  </style>
+  <script defer src="games/bug-census/logic.js"></script>
+  <script defer src="games/bug-census/ui.js"></script>
+</head>
+<body>
+<main>
+  <nav aria-label="Game navigation"><a href="index.html">Back to Learning Arcade</a><span class="small">No timer. Take your time.</span></nav>
+  <header><h1>Bug Census</h1><p class="intro">A census is a count. Record each pretend bug sighting, then use your tally chart and bar graph to discover what you saw most.</p></header>
+  <noscript><p>This game needs JavaScript. Enable it, then reopen the page. No internet connection is needed.</p></noscript>
+  <div id="game" hidden>
+    <ol class="route" aria-label="Four surveys"><li>1. Daisy patch</li><li>2. Clover corner</li><li>3. Quiet pond</li><li>4. Moonlit meadow</li></ol>
+    <section class="sheet" aria-label="Bug survey">
+      <div class="stats"><span id="level-count"></span><span id="score"></span></div>
+      <progress id="progress" value="0" max="12" aria-label="Chart questions answered"></progress>
+      <div id="exercise">
+        <h2 id="level-title" tabindex="-1"></h2><p id="level-hint"></p>
+        <div class="survey">
+          <div>
+            <div id="collection">
+              <p id="sighting-count" class="small"></p>
+              <div class="sighting"><span>Spotted!</span><h3 id="sighting-name"></h3><p id="sighting-clue"></p></div>
+              <fieldset><legend>Record this sighting under its name</legend><div class="choices">
+                <button type="button" data-bug="glow">Record Glowbug</button>
+                <button type="button" data-bug="stripe">Record Stripebug</button>
+                <button type="button" data-bug="tuft">Record Tuftbug</button>
+              </div></fieldset>
+            </div>
+            <div id="quiz" hidden>
+              <p id="question-count" class="small"></p>
+              <fieldset aria-describedby="question-help"><legend id="question" tabindex="-1"></legend><div class="choices">
+                <button type="button" data-choice="0"></button><button type="button" data-choice="1"></button><button type="button" data-choice="2"></button>
+              </div></fieldset>
+              <p id="question-help" class="small">Use the chart totals or compare the lengths of the bars.</p>
+              <button type="button" id="next" disabled>Next question</button>
+            </div>
+          </div>
+          <div aria-label="Your sighting records">
+            <table><caption>Tally chart</caption><thead><tr><th scope="col">Bug</th><th scope="col">Tally</th><th scope="col">Total</th></tr></thead><tbody>
+              <tr><th scope="row">Glowbug</th><td id="tally-glow"></td><td id="total-glow">0</td></tr>
+              <tr><th scope="row">Stripebug</th><td id="tally-stripe"></td><td id="total-stripe">0</td></tr>
+              <tr><th scope="row">Tuftbug</th><td id="tally-tuft"></td><td id="total-tuft">0</td></tr>
+            </tbody></table>
+            <section class="graph" aria-labelledby="graph-title"><h3 id="graph-title">Sightings bar graph</h3><p class="small">Each filled square = 1 sighting. All bars start at 0.</p>
+              <div class="bar-row"><span class="bar-label">Glowbug</span><div class="bar" id="bar-glow" role="img" aria-label="Glowbug: 0 sightings"></div></div>
+              <div class="bar-row"><span class="bar-label">Stripebug</span><div class="bar" id="bar-stripe" role="img" aria-label="Stripebug: 0 sightings"></div></div>
+              <div class="bar-row"><span class="bar-label">Tuftbug</span><div class="bar" id="bar-tuft" role="img" aria-label="Tuftbug: 0 sightings"></div></div>
+              <div class="scale" aria-hidden="true"><span>0</span><span>5</span><span>10</span></div>
+            </section>
+          </div>
+        </div>
+      </div>
+      <div id="finish" hidden><h2 id="finish-title" tabindex="-1">Census complete!</h2><p id="result"></p><p>You turned sightings into data. That is what a census does!</p><button type="button" id="restart">Start a new census</button></div>
+      <p id="feedback" class="feedback" role="status" aria-live="polite" aria-atomic="true"></p>
+    </section>
+    <aside class="guide" aria-label="Tally guide"><h2>Read your field notes</h2><p>One straight tally mark means one sighting. Four straight marks crossed by a fifth line make a group of five. A dash means zero.</p><p><strong>Most:</strong> the largest total. <strong>Fewest:</strong> the smallest total, even zero. <strong>How many more:</strong> subtract the smaller total from the larger total.</p></aside>
+    <p class="small">These bugs and sightings are made up. Use Tab, then Enter or Space to choose. Try again as often as you like; each solved chart question earns one point. Progress lasts only while this page is open.</p>
+  </div>
+</main>
+</body>
+</html>
