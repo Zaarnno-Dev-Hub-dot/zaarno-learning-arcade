@@ -76,7 +76,7 @@ try {
     }
   };
   const key = async (key, code, vk) => {
-    for (const type of ['keyDown', 'keyUp']) await send('Input.dispatchKeyEvent', { type, key, code, windowsVirtualKeyCode: vk });
+    for (const type of ['keyDown', 'keyUp']) await send('Input.dispatchKeyEvent', { type, key, code, windowsVirtualKeyCode: vk, ...(type === 'keyDown' && key === 'Enter' ? { text: '\r' } : {}) });
   };
   const shot = async name => {
     const { data } = await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: true });
