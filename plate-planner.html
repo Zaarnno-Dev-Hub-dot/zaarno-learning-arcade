@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Sort pretend foods, explore five food groups, and build your own plate in four friendly, untimed rounds.">
+  <title>Plate Planner | Learning Arcade</title>
+  <link rel="icon" href="data:,">
+  <style>
+    :root { color-scheme:light; --paper:#fdf3dc; --ink:#2d382d; --muted:#52604e; --green:#286045; --gold:#f2c565; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--paper); color:var(--ink); font:18px/1.5 'Trebuchet MS','Segoe UI',system-ui,sans-serif; }
+    [hidden] { display:none !important; }
+    ::selection { background:var(--gold); color:var(--ink); }
+    :focus-visible { outline:4px solid #175fb2; outline-offset:4px; }
+    main { max-width:1060px; margin:auto; padding:20px clamp(16px,4vw,40px) 48px; }
+    nav { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px 20px; }
+    a { min-height:48px; display:inline-flex; align-items:center; color:var(--ink); text-underline-offset:4px; }
+    h1 { font-size:clamp(2.5rem,7vw,3.8rem); line-height:1.05; margin:28px 0 12px; text-wrap:balance; }
+    h2 { font-size:1.5rem; line-height:1.25; margin:0 0 12px; }
+    h3 { font-size:1.1rem; margin:0 0 8px; }
+    p { margin:10px 0; }
+    .intro { max-width:65ch; color:var(--muted); }
+    .small { font-size:.88rem; color:var(--muted); }
+    .route { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; padding:0; margin:26px 0 20px; list-style:none; }
+    .route li { padding:8px 0; border-bottom:4px solid #b3b9a4; font-size:.86rem; }
+    .route li[aria-current="step"] { border-color:var(--ink); font-weight:bold; }
+    .route li.done { border-color:var(--green); }
+    .sheet { padding:clamp(16px,4vw,32px); background:#fffcf3; border:2px solid var(--ink); border-radius:16px; }
+    .stats { display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px 16px; font-variant-numeric:tabular-nums; font-size:.88rem; color:var(--muted); }
+    progress { width:100%; height:12px; display:block; accent-color:var(--green); margin:14px 0 26px; }
+    .food { margin:22px 0; padding:24px 16px; border-block:2px dashed #acb599; text-align:center; }
+    #food-name { font-size:clamp(2rem,7vw,3.3rem); line-height:1.2; margin:8px 0; overflow-wrap:anywhere; }
+    fieldset { min-width:0; border:0; margin:0; padding:0; }
+    legend { padding:0; margin-bottom:12px; }
+    button { min-height:48px; min-width:48px; padding:12px 16px; border:2px solid var(--ink); border-radius:12px; font:inherit; font-weight:bold; background:white; color:var(--ink); cursor:pointer; overflow-wrap:anywhere; }
+    button:hover:not(:disabled) { background:#fce6ad; }
+    button:disabled { cursor:default; color:#52604e; border-color:#aab29d; background:#e6e9dc; }
+    button[aria-pressed="true"] { background:#d7ead5; border-color:var(--green); }
+    button[aria-pressed="true"]::after { content:' (on plate)'; font-weight:normal; font-size:.8em; }
+    .choices { display:flex; flex-wrap:wrap; gap:10px; }
+    .choices button { flex:1 1 150px; }
+    .feedback { min-height:4.5em; margin:22px 0 14px; }
+    .actions { display:flex; flex-wrap:wrap; gap:12px; }
+    #next { background:var(--gold); }
+    #next:disabled { background:#e6e9dc; }
+    .kitchen { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:28px; margin:24px 0 16px; align-items:start; }
+    #plate { list-style:none; padding:12px; margin:0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; border:3px solid var(--ink); border-radius:32px; background:white; }
+    .slot { min-height:132px; padding:14px 10px; border-radius:12px; font-size:.88rem; }
+    .slot strong,.slot span { display:block; }
+    .slot span { margin:8px 0; }
+    .slot button { padding:8px; font-size:.85rem; }
+    .fruit { background:#f8dcd4; } .vegetable { background:#e0edcc; }
+    .grain { background:#fce8b9; } .protein { background:#e7dff3; }
+    .dairy { background:#dcebf2; grid-column:1/-1; min-height:100px; }
+    #pantry { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+    #pantry button { padding:10px; font-size:.9rem; }
+    .guide { margin-top:26px; padding:22px; border-radius:12px; background:#e0ead1; }
+    .guide dl { margin:0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px 28px; }
+    .guide dt { font-weight:bold; } .guide dd { margin:2px 0 0; }
+    #finish { text-align:center; padding:28px 0; }
+    #finish h2 { font-size:2rem; }
+    #result { max-width:55ch; margin:16px auto 24px; }
+    @media (max-width:700px) { .kitchen { grid-template-columns:1fr; } }
+    @media (max-width:520px) { .route { grid-template-columns:repeat(2,minmax(0,1fr)); } .guide dl { grid-template-columns:1fr; } }
+    @media (prefers-reduced-motion:reduce) { *, *::before, *::after { animation:none !important; transition:none !important; scroll-behavior:auto !important; } }
+  </style>
+  <script defer src="games/food-groups/logic.js"></script>
+  <script defer src="games/food-groups/ui.js"></script>
+</head>
+<body>
+<main>
+  <nav aria-label="Game navigation"><a href="index.html">Back to Learning Arcade</a><span class="small">No timer. Take your time.</span></nav>
+  <header><h1>Plate Planner</h1><p class="intro">A little sorting. A little choosing. A plate full of variety! Explore food groups, then make a pretend plate of your own.</p></header>
+  <noscript><p>This game needs JavaScript. Enable it and reopen the page. No internet connection is needed.</p></noscript>
+  <div id="game" hidden>
+    <ol class="route" aria-label="Four rounds"><li>1. From the garden</li><li>2. Grains &amp; protein</li><li>3. Mix it up</li><li>4. Make your plate</li></ol>
+    <section class="sheet" aria-label="Food group activity">
+      <div class="stats"><span id="count"></span><span id="collected"></span></div>
+      <progress id="progress" value="0" max="18" aria-label="Foods sorted and plate groups filled"></progress>
+      <div id="exercise">
+        <h2 id="round" tabindex="-1"></h2>
+        <div id="sort-area">
+          <div class="food"><p id="food-count" class="small"></p><p id="food-name" tabindex="-1"></p></div>
+          <fieldset aria-describedby="guide-title"><legend>Which food group does it belong to?</legend><div id="groups" class="choices"></div></fieldset>
+        </div>
+        <div id="build-area" hidden>
+          <p>Choose one food from each group for this practice plate. Pick another in the same group to swap, or use Remove to try a new idea.</p>
+          <div class="kitchen">
+            <div><h3>Your plate &amp; side</h3><ul id="plate" aria-label="Your five food group choices"></ul><p class="small">These spaces show groups, not serving sizes.</p></div>
+            <div><h3 id="pantry-title" tabindex="-1">Pick from the pantry</h3><div id="pantry" role="group" aria-labelledby="pantry-title"></div></div>
+          </div>
+          <button id="check" type="button">Check my plate</button>
+        </div>
+        <p id="feedback" class="feedback" role="status" aria-live="polite" aria-atomic="true"></p>
+        <div class="actions"><button id="next" type="button" disabled>Next food</button></div>
+      </div>
+      <div id="finish" hidden><h2 id="finish-title" tabindex="-1">Your table is ready!</h2><p>Many different choices can make a varied plate.</p><p id="result"></p><button id="restart" type="button">Plan another plate</button></div>
+    </section>
+    <aside class="guide" aria-labelledby="guide-title"><h2 id="guide-title">Your food-group field guide</h2><dl>
+      <div><dt>Fruit</dt><dd>Apples, bananas and oranges</dd></div>
+      <div><dt>Vegetables</dt><dd>Carrots, broccoli and spinach</dd></div>
+      <div><dt>Grains</dt><dd>Rice, bread and oats</dd></div>
+      <div><dt>Protein foods</dt><dd>Eggs, tofu and lentils</dd></div>
+      <div><dt>Dairy &amp; fortified soy</dt><dd>Milk, yogurt and fortified soy drink</dd></div>
+    </dl></aside>
+    <p class="small">Use Tab to move, then Enter or Space to choose. Keep trying as often as you like. Progress stays only while this page is open.</p>
+    <p class="small">We use five simple groups to practice variety. Real meals and family traditions can look different. This is a pretend-food game; you do not need to taste anything.</p>
+  </div>
+</main>
+</body>
+</html>
