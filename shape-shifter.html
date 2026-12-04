@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Sort, turn and flip 2D shapes, then build a little house. Four untimed levels for curious shape explorers.">
+  <title>Shape Shifter | Learning Arcade</title>
+  <link rel="icon" href="data:,">
+  <style>
+    :root { color-scheme:light; --paper:#fdf3dc; --ink:#2f2a4a; --muted:#655d80; --gold:#f2b84b; --teal:#c4eae1; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--paper); color:var(--ink); font:18px/1.5 'Trebuchet MS','Segoe UI',system-ui,sans-serif; }
+    ::selection { background:var(--gold); color:var(--ink); }
+    :focus-visible { outline:4px solid #175fb2; outline-offset:4px; }
+    [hidden] { display:none !important; }
+    main { max-width:1050px; margin:auto; padding:20px clamp(16px,4vw,40px) 48px; }
+    nav, .stats, .actions { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+    a { color:var(--ink); min-height:44px; display:inline-flex; align-items:center; text-underline-offset:4px; }
+    h1 { font-size:clamp(2rem,7vw,3.5rem); line-height:1.05; margin:28px 0 12px; text-wrap:balance; }
+    h2 { font-size:1.4rem; line-height:1.3; margin:0 0 8px; }
+    p { margin:10px 0; }
+    .intro { max-width:65ch; color:var(--muted); }
+    .small { font-size:.85rem; color:var(--muted); }
+    .route { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; padding:0; margin:26px 0 20px; list-style:none; }
+    .route li { padding:10px 0; border-bottom:3px solid #b9b0ca; font-size:.85rem; }
+    .route li[aria-current="step"] { border-color:var(--ink); font-weight:bold; }
+    .stats { font-size:.9rem; font-variant-numeric:tabular-nums; }
+    progress { display:block; width:100%; height:12px; accent-color:#23705b; margin:10px 0 24px; }
+    .workshop { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:28px; align-items:start; }
+    figure { margin:0; }
+    .mat { background:#fffdf7; border:2px solid var(--ink); border-radius:16px; overflow:hidden; }
+    #board { display:block; width:100%; height:auto; }
+    .outline { fill:none; stroke:var(--ink); stroke-width:3; stroke-dasharray:5 4; stroke-linejoin:round; }
+    .piece { fill:var(--gold); fill-opacity:.7; stroke:#85520d; stroke-width:2; stroke-linejoin:round; }
+    .placed { fill:var(--teal); stroke:#23705b; stroke-width:2; }
+    figcaption { padding:12px 16px; border-top:1px solid #d8cfbc; font-size:.85rem; }
+    #target-description, #pose { font-size:.85rem; color:var(--muted); }
+    fieldset { border:0; padding:0; margin:20px 0 16px; min-width:0; }
+    legend { margin-bottom:10px; font-weight:bold; }
+    .choices { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+    button { min-height:48px; min-width:48px; padding:10px 14px; border:2px solid var(--ink); border-radius:12px; background:#fffdf7; color:var(--ink); font:inherit; font-weight:bold; cursor:pointer; }
+    button:hover:not(:disabled) { background:#ffe5a1; }
+    button[aria-pressed="true"] { background:var(--teal); border-color:#23705b; }
+    button:disabled { cursor:default; background:#eee8dc; color:#655d80; border-color:#b9b0ca; }
+    .choices button { display:flex; align-items:center; gap:8px; padding:8px; text-align:left; font-size:.85rem; overflow-wrap:anywhere; }
+    .choices svg { width:50px; height:50px; flex:none; fill:#f2b84b; stroke:var(--ink); stroke-width:3; }
+    .tools { display:flex; flex-wrap:wrap; gap:10px; margin:16px 0; }
+    .tools button { font-size:.9rem; }
+    #check, #next, #restart { background:var(--gold); }
+    #check:disabled, #next:disabled { background:#eee8dc; }
+    #feedback { min-height:4.5em; margin:24px 0 16px; }
+    .actions { justify-content:flex-start; }
+    #finish { margin:24px 0; }
+    .guide { margin-top:32px; padding-top:20px; border-top:2px solid #b9b0ca; max-width:70ch; }
+    @media (max-width:680px) { .workshop { grid-template-columns:1fr; gap:20px; } .route { grid-template-columns:repeat(2,1fr); } .mat { max-width:440px; margin:auto; } }
+    @media (prefers-reduced-motion:reduce) { *, *::before, *::after { animation:none !important; transition:none !important; scroll-behavior:auto !important; } }
+  </style>
+  <script defer src="games/shape-shifter/logic.js"></script>
+  <script defer src="games/shape-shifter/ui.js"></script>
+</head>
+<body>
+<main>
+  <nav aria-label="Game navigation"><a href="index.html">Back to Learning Arcade</a><span class="small">No timer. Room to explore.</span></nav>
+  <header><h1>Shape Shifter</h1><p class="intro">Count the sides. Find the corners. Turn and flip a shape until it fits the dotted outline. Then build a little house!</p></header>
+  <noscript><p>This game needs JavaScript. Enable it and reopen this page. No internet connection is needed.</p></noscript>
+  <div id="game" hidden>
+    <ol class="route" aria-label="Four levels"><li>1. Sort by shape</li><li>2. Take a turn</li><li>3. Flip and discover</li><li>4. Build a house</li></ol>
+    <div class="stats"><span id="count"></span><span id="score"></span></div>
+    <progress id="progress" value="0" max="8" aria-label="Shapes fitted"></progress>
+    <div class="workshop">
+      <div>
+        <figure class="mat">
+          <svg id="board" viewBox="0 0 320 220" role="img" aria-labelledby="board-title board-description">
+            <title id="board-title">Shape work mat</title><desc id="board-description"></desc>
+            <polygon id="house-base" class="placed" hidden></polygon>
+            <polygon id="piece" class="piece" hidden></polygon>
+            <polygon id="target" class="outline"></polygon>
+          </svg>
+          <figcaption>Dotted edge = outline to fill. Golden shape = your piece. Green = placed.</figcaption>
+        </figure>
+        <p id="target-description"></p><p id="pose"></p>
+      </div>
+      <section aria-label="Shape controls">
+        <div id="exercise">
+          <h2 id="level" tabindex="-1"></h2><p id="clue"></p>
+          <fieldset aria-describedby="clue"><legend>Choose a shape</legend>
+            <div class="choices">
+              <button type="button" data-shape="triangle" aria-pressed="false"><svg viewBox="-50 -50 100 100" aria-hidden="true" focusable="false"><polygon points="-36,28 0,-36 36,28"></polygon></svg><span>Triangle</span></button>
+              <button type="button" data-shape="square" aria-pressed="false"><svg viewBox="-50 -50 100 100" aria-hidden="true" focusable="false"><polygon points="-32,-32 32,-32 32,32 -32,32"></polygon></svg><span>Square</span></button>
+              <button type="button" data-shape="rectangle" aria-pressed="false"><svg viewBox="-50 -50 100 100" aria-hidden="true" focusable="false"><polygon points="-44,-22 44,-22 44,22 -44,22"></polygon></svg><span>Rectangle</span></button>
+              <button type="button" data-shape="parallelogram" aria-pressed="false"><svg viewBox="-50 -50 100 100" aria-hidden="true" focusable="false"><polygon points="-40,-26 18,-26 40,26 -18,26"></polygon></svg><span>Slanted parallelogram</span></button>
+            </div>
+          </fieldset>
+          <div class="tools" role="group" aria-label="Move your shape">
+            <button type="button" id="rotate" disabled>Turn clockwise</button><button type="button" id="flip" disabled>Flip left to right</button><button type="button" id="reset" disabled>Reset position</button>
+          </div>
+          <p class="small">Each turn is a quarter turn. Flip reflects the shape across a vertical mirror line.</p>
+          <div class="actions"><button type="button" id="check" disabled>Check fit</button><button type="button" id="hint">Show a hint</button></div>
+          <p id="feedback" role="status" aria-live="polite" aria-atomic="true"></p>
+          <button type="button" id="next" disabled>Next shape</button>
+        </div>
+        <div id="finish" hidden><h2 id="finish-title" tabindex="-1">You built it!</h2><p>Eight shapes fitted. A house made from two shapes. Look at what a few sides and corners can do!</p><p id="result"></p><button type="button" id="restart">Play again</button></div>
+      </section>
+    </div>
+    <aside class="guide" aria-label="Shape guide"><h2>Little shape discoveries</h2><p>A <strong>side</strong> is a straight edge. A <strong>corner</strong> is where two sides meet.</p><p>A <strong>turn</strong> spins a shape. A <strong>flip</strong> makes a mirror image. Neither changes how many sides or corners it has.</p><p><strong>Mirror symmetry</strong> means a shape could fold along a line and its two halves would match.</p></aside>
+    <p class="small">Tab moves between buttons. Enter or Space uses a button. Earn 2 points for a first fit, or 1 after practice. Hints are free. Progress lasts until you close or reload this page.</p>
+  </div>
+</main>
+</body>
+</html>
