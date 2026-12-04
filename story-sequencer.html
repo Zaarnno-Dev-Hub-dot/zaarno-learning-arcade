@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Put four little stories in order, one picture at a time. An untimed, offline sequencing game.">
+  <title>Story Sequencer | Learning Arcade</title>
+  <link rel="icon" href="data:,">
+  <style>
+    :root { color-scheme:light; --paper:#fdf3dc; --ink:#2f2a4a; --muted:#605872; --gold:#f2b84b; --teal:#c4eae1; }
+    * { box-sizing:border-box; }
+    body { margin:0; color:var(--ink); background:var(--paper); font:18px/1.5 'Trebuchet MS','Segoe UI',system-ui,sans-serif; }
+    [hidden] { display:none !important; }
+    ::selection { color:var(--ink); background:var(--gold); }
+    :focus-visible { outline:4px solid #175fb2; outline-offset:4px; }
+    main { max-width:1000px; margin:auto; padding:20px clamp(16px,4vw,40px) 48px; }
+    nav, .stats, .actions { display:flex; flex-wrap:wrap; align-items:center; gap:12px; justify-content:space-between; }
+    a { display:inline-flex; align-items:center; min-height:48px; color:var(--ink); text-underline-offset:4px; }
+    h1 { font-size:clamp(2rem,7vw,3.5rem); line-height:1.1; margin:28px 0 12px; text-wrap:balance; }
+    h2 { font-size:clamp(1.4rem,4vw,1.9rem); line-height:1.25; margin:16px 0 8px; }
+    p { margin:8px 0 16px; }
+    .intro { max-width:66ch; }
+    .small, .stats { color:var(--muted); font-size:.9rem; }
+    .stats { margin-top:28px; font-variant-numeric:tabular-nums; }
+    progress { display:block; width:100%; height:12px; accent-color:#23705b; margin:10px 0 28px; }
+    .ribbon { background:var(--teal); padding:12px 16px; border-radius:12px; }
+    .steps { list-style:none; padding:0; margin:20px 0; display:grid; gap:12px; }
+    .step { display:grid; grid-template-columns:44px 120px minmax(0,1fr) auto; align-items:center; gap:16px; background:#fffaf0; border:2px solid var(--ink); border-radius:12px; padding:14px; }
+    .position { font-size:1.5rem; font-weight:bold; text-align:center; font-variant-numeric:tabular-nums; }
+    .picture { display:block; width:120px; height:90px; background:#edf5f0; border-radius:8px; }
+    .step p { margin:0; }
+    .place { display:block; color:var(--muted); font-size:.8rem; margin-bottom:4px; }
+    .moves { display:flex; flex-direction:column; gap:8px; }
+    button { min-height:48px; min-width:48px; padding:9px 14px; border:2px solid var(--ink); border-radius:12px; font:inherit; font-weight:bold; background:white; color:var(--ink); cursor:pointer; }
+    button:hover:not(:disabled) { background:#ffe5a1; }
+    button:disabled { background:#eee8dc; color:var(--muted); border-color:#a49aa9; cursor:default; }
+    .moves button { font-size:.85rem; }
+    .actions { justify-content:flex-start; }
+    #check, #next, #restart { background:var(--gold); }
+    #check:disabled, #next:disabled { background:#eee8dc; }
+    #feedback { min-height:3em; margin:18px 0; font-weight:bold; }
+    #finish { padding:24px 0; }
+    #finish h2 { font-size:2.3rem; }
+    footer { margin-top:32px; max-width:70ch; }
+    @media (max-width:640px) {
+      .step { grid-template-columns:30px 88px minmax(0,1fr); gap:10px; padding:12px; }
+      .picture { width:88px; height:66px; }
+      .moves { grid-column:2 / -1; flex-direction:row; }
+      .moves button { flex:1; }
+    }
+    @media (max-width:380px) { .step { grid-template-columns:26px minmax(0,1fr); } .picture { grid-column:2; } .step p { grid-column:2; } }
+    @media (prefers-reduced-motion:reduce) { *, *::before, *::after { animation:none !important; transition:none !important; scroll-behavior:auto !important; } }
+  </style>
+  <script defer src="games/story-sequencer/logic.js"></script>
+  <script defer src="games/story-sequencer/ui.js"></script>
+</head>
+<body>
+<main>
+  <nav aria-label="Game navigation"><a href="index.html">Back to Learning Arcade</a><span class="small">No timer. Take your time.</span></nav>
+  <header><h1>Story Sequencer</h1><p class="intro">These little stories got mixed up! Move the pictures and sentences into order, from the beginning to the end.</p></header>
+  <noscript><p>This game needs JavaScript. Enable it, then reopen the page. You do not need an internet connection.</p></noscript>
+  <div id="game" hidden>
+    <div class="stats"><span id="count"></span><span id="score"></span></div>
+    <progress id="progress" value="0" max="4" aria-label="Stories completed"></progress>
+    <section id="exercise" aria-labelledby="story-title">
+      <h2 id="story-title" tabindex="-1"></h2>
+      <p id="instructions" class="ribbon">Read all the steps. Use <strong>Earlier</strong> to move a step up or <strong>Later</strong> to move it down. Then check your story.</p>
+      <ol id="steps" class="steps" aria-label="Your story order" aria-describedby="instructions"></ol>
+      <div class="actions"><button type="button" id="check">Check my story</button><button type="button" id="hint">Give me a hint</button><button type="button" id="next" disabled>Next story</button></div>
+    </section>
+    <p id="feedback" role="status" aria-live="polite" aria-atomic="true"></p>
+    <section id="finish" aria-labelledby="finish-title" hidden>
+      <h2 id="finish-title" tabindex="-1">Four stories, beautifully told.</h2>
+      <p>You found a beginning, a middle, and an end for every story.</p>
+      <p id="result"></p><button type="button" id="restart">Mix them up and play again</button>
+    </section>
+    <footer class="small"><p><strong>Story tip:</strong> Ask, “What needs to happen before this?” The beginning starts the action. The middle tells what happens next. The end finishes the story.</p><p>Use Tab to reach a button, then Enter or Space to choose it. Try as often as you like. Hints never cost points. Your progress stays only while this page is open.</p></footer>
+  </div>
+</main>
+</body>
+</html>
