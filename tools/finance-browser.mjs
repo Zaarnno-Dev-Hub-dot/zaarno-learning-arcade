@@ -96,7 +96,7 @@ try {
       for (const type of ['keyDown', 'keyUp']) await send('Input.dispatchKeyEvent', { type, key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9 });
     }
     assert.ok(await run(`document.activeElement.id === 'tutorial-next'`));
-    for (const type of ['keyDown', 'keyUp']) await send('Input.dispatchKeyEvent', { type, key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13 });
+    for (const type of ['keyDown', 'keyUp']) await send('Input.dispatchKeyEvent', { type, key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13, ...(type === 'keyDown' ? { text: '\r' } : {}) });
   }
   assert.equal(await phase(), 'plan'); pass('keyboard tutorial');
   await run(`document.querySelector('#save').value='999'; document.querySelector('#save').dispatchEvent(new Event('input',{bubbles:true}))`);
