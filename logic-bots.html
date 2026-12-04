@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Help Dot deliver flags in four coding puzzles. Learn sequences, loops and if-clear decisions with keyboard or touch.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Logic Bots · Learning Arcade</title>
+<link rel="icon" href="data:,">
+<style>
+:root { color-scheme:light; --ink:#213e38; --paper:#fffcf3; --ground:#f1ebda; --mint:#d3ecd9; --green:#235b43; --gold:#f4cb60; --line:#879d8f; --focus:#173fad; --error:#842d21; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--ground); color:var(--ink); font:17px/1.5 'Trebuchet MS','Segoe UI',sans-serif; }
+::selection { background:var(--gold); color:var(--ink); }
+button,a,summary { -webkit-tap-highlight-color:transparent; touch-action:manipulation; }
+button { min-height:46px; min-width:46px; padding:9px 15px; border:2px solid var(--green); border-radius:12px; background:var(--paper); color:var(--ink); font:700 1rem/1.3 inherit; font-family:inherit; font-size:1rem; cursor:pointer; }
+button:hover:not(:disabled) { background:var(--mint); }
+button:disabled { opacity:.55; cursor:default; }
+button.primary { background:var(--green); color:var(--paper); }
+button.primary:hover:not(:disabled) { background:#174732; }
+button:focus-visible,a:focus-visible,summary:focus-visible { outline:3px solid var(--focus); outline-offset:4px; }
+a { color:var(--green); text-underline-offset:4px; }
+[hidden] { display:none !important; }
+.shell { max-width:1120px; margin:auto; padding:20px 24px 40px; }
+header { display:flex; flex-wrap:wrap; gap:16px; justify-content:space-between; align-items:center; padding-bottom:18px; border-bottom:1px solid var(--line); }
+.home { display:inline-flex; align-items:center; min-height:44px; }
+h1 { margin:0; font-size:clamp(2rem,5vw,3rem); line-height:1.1; letter-spacing:-.03em; }
+header p { margin:6px 0 0; }
+.score { font-weight:bold; font-variant-numeric:tabular-nums; }
+nav { display:flex; flex-wrap:wrap; gap:8px; margin:20px 0 24px; }
+nav button { flex:1; text-align:left; }
+nav button[aria-current="step"] { background:var(--gold); }
+nav small { display:block; font-size:.8rem; font-weight:normal; }
+.workspace { display:grid; grid-template-columns:minmax(0,1.08fr) minmax(0,1fr); gap:32px; align-items:start; }
+h2 { font-size:1.55rem; line-height:1.2; margin:0 0 10px; }
+h3 { font-size:1.15rem; margin:0 0 8px; }
+p { margin:8px 0 16px; }
+.lesson { min-height:78px; max-width:64ch; }
+.board { display:grid; gap:5px; background:#b7c9b5; padding:10px; border:2px solid var(--green); border-radius:16px; max-width:480px; aspect-ratio:1; }
+.cell { position:relative; display:grid; place-items:center; border-radius:8px; background:#a6bca3; min-width:0; }
+.cell.path { background:var(--paper); border:1px solid #b2c7b7; }
+.cell.goal { background:var(--gold); }
+.tile-label { position:absolute; bottom:2px; left:6px; font-size:clamp(.6rem,1.4vw,.8rem); font-weight:bold; }
+.tile-art { width:58%; height:58%; max-width:60px; color:var(--green); }
+.robot { position:relative; z-index:1; width:62%; height:62%; max-width:64px; color:var(--green); }
+.position { font-weight:bold; margin:10px 0 0; min-height:26px; font-size:.95rem; }
+.map-buttons { display:flex; flex-wrap:wrap; gap:8px; margin:10px 0; }
+.map-buttons button[aria-pressed="true"] { background:var(--mint); }
+.legend { font-size:.9rem; margin:4px 0 16px; }
+.workbench { background:var(--paper); padding:22px; border:1px solid var(--line); border-radius:16px; }
+.palette { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0 22px; }
+.palette button { flex:1 1 120px; font-weight:bold; }
+.palette button[data-command^="repeat"],.palette button[data-command="end"] { background:#f9e8b5; }
+.palette button[data-command="safe"] { background:var(--mint); }
+.program-heading { display:flex; justify-content:space-between; align-items:baseline; gap:8px; }
+.count { font-size:.85rem; font-variant-numeric:tabular-nums; }
+.program { padding:0; margin:8px 0 12px; list-style:none; display:flex; flex-direction:column; gap:7px; }
+.program:empty { display:none; }
+.program li { display:flex; gap:8px; align-items:center; }
+.program button { flex:1; text-align:left; min-width:0; padding:8px 12px; background:#e7f0e8; font-weight:normal; }
+.program button.active { background:var(--gold); }
+.block-number { min-width:22px; font-size:.85rem; font-variant-numeric:tabular-nums; }
+.remove { float:right; font-size:.8rem; text-decoration:underline; text-underline-offset:3px; }
+.empty { background:#f1f3e9; padding:18px; border-radius:10px; }
+.tools,.actions { display:flex; flex-wrap:wrap; gap:8px; }
+.tools { margin-bottom:18px; }
+.tools button { padding:8px 12px; font-size:.9rem; }
+.actions button { flex:1; }
+.feedback { margin-top:22px; padding-top:16px; border-top:1px solid var(--line); }
+#status { min-height:52px; font-weight:bold; margin-top:0; }
+#status[data-tone="error"] { color:var(--error); }
+#next { width:100%; margin-top:10px; background:var(--gold); }
+details { margin-top:16px; }
+summary { cursor:pointer; min-height:44px; padding:10px 0; font-weight:bold; }
+#trace { padding-left:26px; font-size:.9rem; max-height:230px; overflow:auto; scrollbar-color:var(--green) var(--ground); }
+footer { padding-top:24px; margin-top:24px; border-top:1px solid var(--line); font-size:.9rem; }
+.finish { background:var(--mint); border:2px solid var(--green); padding:28px; border-radius:16px; margin:24px 0; max-width:700px; }
+.sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+@media (max-width:760px) { .shell { padding:16px 14px 28px; } .workspace { grid-template-columns:1fr; gap:24px; } .board { max-width:100%; } .workbench { padding:18px; } .lesson { min-height:0; } nav button { flex-basis:40%; } .tile-label { font-size:.75rem; } }
+@media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none !important; transition:none !important; scroll-behavior:auto !important; } }
+</style>
+<script src="games/logic-bots/logic.js" defer></script>
+<script src="games/logic-bots/ui.js" defer></script>
+</head>
+<body>
+<main class="shell">
+  <header>
+    <div><a class="home" href="index.html">Learning Arcade</a><h1>Logic Bots</h1><p>Small instructions. Clever little journeys.</p></div>
+    <p id="score" class="score">0 / 12 stars</p>
+  </header>
+  <noscript><p>This game needs JavaScript enabled. No downloads or accounts are needed.</p></noscript>
+  <nav id="levels" aria-label="Choose a level"></nav>
+  <section id="finish" class="finish" hidden aria-labelledby="finish-title">
+    <h2 id="finish-title" tabindex="-1">Every delivery complete!</h2>
+    <p>You taught Dot to follow a sequence, turn, repeat instructions, and check the path before moving.</p>
+    <p id="finish-score"></p>
+    <button id="replay" class="primary">Play again</button>
+  </section>
+  <div id="workspace" class="workspace">
+    <section aria-labelledby="level-title">
+      <h2 id="level-title" tabindex="-1">First delivery</h2>
+      <p id="lesson" class="lesson"></p>
+      <div id="maps" class="map-buttons" aria-label="Preview a path" hidden></div>
+      <div id="board" class="board" role="img" aria-label="Game board"></div>
+      <p id="position" class="position"></p>
+      <p class="legend">Dot is the green robot. Gold is the finish. Pale tiles are the path.</p>
+      <details><summary>Read the board as text</summary><p id="map-text"></p></details>
+      <details id="hint"><summary>Need a hint?</summary><p id="hint-text"></p></details>
+    </section>
+    <section class="workbench" aria-labelledby="build-title">
+      <h2 id="build-title">Build Dot's program</h2>
+      <p>Tap a block to add it. Dot follows them from top to bottom.</p>
+      <div id="palette" class="palette" aria-label="Available blocks"></div>
+      <div class="program-heading"><h3>Your program</h3><span id="count" class="count"></span></div>
+      <p id="empty" class="empty">Start with a Forward block above.</p>
+      <ol id="program" class="program" aria-label="Your program, in order"></ol>
+      <p class="sr-only">Select an added block to remove it. To reorder, remove blocks and add them again.</p>
+      <div class="tools"><button id="undo">Undo last block</button><button id="clear">Clear program</button><button id="reset">Reset robot</button></div>
+      <div class="actions"><button id="run" class="primary">Run program</button><button id="step">Step once</button></div>
+      <div class="feedback">
+        <p id="status" role="status" aria-live="polite" aria-atomic="true">Add instructions, then run your program.</p>
+        <div id="results"></div>
+        <button id="next" hidden>Next level</button>
+      </div>
+      <details id="trace-details"><summary>What did Dot do?</summary><ol id="trace"><li>Run or step through a program to see each action.</li></ol></details>
+    </section>
+  </div>
+  <footer>For ages 8–12. Use Tab to choose a control and Enter or Space to press it. No timer. No accounts. Progress lasts until you close or reload this page.</footer>
+</main>
+</body>
+</html>
