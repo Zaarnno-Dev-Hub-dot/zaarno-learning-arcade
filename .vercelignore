@@ -1,0 +1,21 @@
+# Files that stay in the public GitHub repo but are NOT deployed to the live site.
+# Syntax: gitignore-style patterns (a pattern without "/" matches at any depth).
+
+# Internal notes, briefs, reviews, READMEs, handoffs
+*.md
+
+# Tests and build/dev tooling
+*.test.cjs
+*.test.mjs
+tools/
+start-arcade-server.sh
+
+# Repo / local config and secrets (never needed by the site)
+.gitignore
+.vercelignore
+.git
+.claude
+.vercel
+.env
+.env.*
+*.log
