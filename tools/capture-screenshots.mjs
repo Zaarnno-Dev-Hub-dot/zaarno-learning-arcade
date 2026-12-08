@@ -64,7 +64,14 @@ async function key(k, code, vk) {
   await sleep(150);   // hold like a real key press; some games poll keys once per frame
   await send('Input.dispatchKeyEvent', { type: 'keyUp', key: k, code, windowsVirtualKeyCode: vk });
 }
+// The 16 games added Dec 4 get a plain title-screen capture. NEW_ONLY=1 writes only those,
+// so the hand-staged shots of the older games are left as they are.
+const NEW_GAMES = ['logic-bots', 'bug-census', 'calendar-quest', 'color-lab', 'habitat-hunt', 'map-mixup',
+  'planet-parade', 'weather-wizards', 'shape-shifter', 'rhythm-reader', 'pocket-month', 'plate-planner',
+  'story-sequencer', 'punctuation-patrol', 'opposites-orchard', 'word-builder'];
+const NEW_ONLY = process.env.NEW_ONLY === '1';
 async function shot(name) {
+  if (NEW_ONLY && !NEW_GAMES.includes(name.replace(/\.png$/, ''))) return;
   const { data } = await send('Page.captureScreenshot', { format: 'png' });
   mkdirSync(OUT, { recursive: true });
   writeFileSync(join(OUT, name), Buffer.from(data, 'base64'));
@@ -113,6 +120,12 @@ try {
     await key('Enter', 'Enter', 13);
     await sleep(wait);
     await shot(name);
+  }
+
+  // The 16 Dec 4 games: their opening screen
+  for (const game of NEW_GAMES) {
+    await open(game + '.html', 1500);
+    await shot(game + '.png');
   }
 } finally {
   ws.close();
