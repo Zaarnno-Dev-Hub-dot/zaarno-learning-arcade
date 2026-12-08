@@ -46,4 +46,4 @@ Browser checks cover native keyboard input, real mouse/touch input, all four win
 - `ui.js`: DOM controls, rendering and original SVG geometry. It never evaluates program text.
 - `logic.test.cjs`, `browser.test.mjs`: engine and browser acceptance tests.
 
-Original code, character, maps and SVG geometry under the repository's [MIT license](../../LICENSE), copyright 2026 Zachary Arnold. System fonts only. No third-party assets, CDNs, narration, tracking, network APIs, or storage. See [NOTES.md](NOTES.md) for scope and assumptions.
+Original code, character, maps and SVG geometry under the repository's [MIT license](../../LICENSE), copyright 2026 Zaarno Labs. System fonts only. No third-party assets, CDNs, narration, tracking, network APIs, or storage. See [NOTES.md](NOTES.md) for scope and assumptions.
