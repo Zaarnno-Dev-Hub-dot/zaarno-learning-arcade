@@ -1,0 +1,18 @@
+# ALLOW-LIST: deploy only what the live site needs. Everything else in the
+# folder is excluded, tracked or not (notes, READMEs, tests, tools, zips,
+# local files). Notes and tests stay in the public GitHub repo; they are
+# just not served from the site. Syntax: gitignore-style patterns.
+/*
+!/*.html
+!/vercel.json
+!/LICENSE
+!/games
+/games/*.*
+/games/*/*
+!/games/*/logic.js
+!/games/*/ui.js
+!/docs
+/docs/*
+!/docs/screenshots
+/docs/screenshots/*
+!/docs/screenshots/*.png
