@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Drafts and playtests - Learning Arcade</title>
+<meta name="robots" content="noindex">
+<style>
+:root { --bg:#0b1224; --card:#131d38; --ink:#f4f1e8; --muted:#a3b1c9; --gold:#ffd54f; --teal:#27c2b0; --line:#22305a; }
+* { box-sizing:border-box; margin:0; padding:0; }
+body { background:radial-gradient(1200px 600px at 15% -10%, #1d2d5c 0%, transparent 60%), var(--bg); color:var(--ink); font-family:'Trebuchet MS','Segoe UI',system-ui,sans-serif; min-height:100vh; }
+main { max-width:1120px; margin:0 auto; padding:36px 16px 56px; }
+.back { color:var(--teal); font-weight:700; text-decoration:none; }
+h1 { margin-top:14px; font-size:clamp(2rem, 6vw, 3.2rem); font-weight:900; line-height:1.05; color:var(--gold); text-shadow:0 .06em 0 #a86b00, 0 .12em 0 rgba(0,0,0,.35); }
+h1 span { color:var(--teal); text-shadow:0 .06em 0 #0f6f65, 0 .12em 0 rgba(0,0,0,.35); }
+.lede { color:var(--muted); margin-top:.7rem; font-size:1.05rem; line-height:1.5; max-width:44rem; }
+h2.section { margin-top:38px; font-size:1.5rem; border-bottom:1px solid var(--line); padding-bottom:.4rem; }
+.grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap:18px; margin-top:18px; }
+.card { display:flex; flex-direction:column; background:var(--card); border:1px solid var(--line); border-radius:16px; overflow:hidden; text-decoration:none; color:inherit; transition:transform .15s, border-color .15s; }
+.card:hover, .card:focus-visible { transform:translateY(-3px); border-color:var(--gold); outline:none; }
+.thumb { position:relative; aspect-ratio:16 / 9; background:#0a1020; overflow:hidden; }
+.thumb img { width:100%; height:100%; object-fit:cover; display:block; }
+.thumb .icon { position:absolute; inset:0; display:grid; place-items:center; font-size:4.2rem; background:linear-gradient(160deg, #2a0a4a, #05010d 70%); }
+.tag { position:absolute; top:10px; left:10px; background:rgba(10,16,32,.88); color:var(--gold); font-weight:800; font-size:.72rem; letter-spacing:.06em; text-transform:uppercase; padding:.25rem .65rem; border-radius:999px; }
+.tag.draft { left:auto; right:10px; background:#ff5d8f; color:#fff; }
+.body { padding:14px 16px 16px; display:flex; flex-direction:column; gap:.5rem; flex:1; }
+.body h3 { font-size:1.3rem; }
+.body p { color:var(--muted); font-size:.93rem; line-height:1.45; }
+.meta { display:flex; flex-wrap:wrap; gap:.4rem; margin-top:auto; padding-top:.3rem; }
+.meta span { font-size:.75rem; font-weight:700; background:#1a2750; padding:.22rem .55rem; border-radius:6px; color:#dfe7f2; }
+.play { margin-top:.5rem; align-self:flex-start; background:var(--gold); color:#2b1a00; font-weight:900; padding:.45rem 1.25rem; border-radius:999px; box-shadow:0 .18rem 0 #a86b00; }
+footer { margin-top:44px; padding-top:18px; border-top:1px solid var(--line); color:var(--muted); font-size:.88rem; line-height:1.6; }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="/">&larr; All games</a>
+  <h1>DRAFTS <span>&amp; PLAYTESTS</span></h1>
+  <p class="lede">Games that are still being built. They are here to play and test on a tablet or phone, so expect rough edges. The 3D games are large and can take a few seconds to load.</p>
+
+  <h2 class="section">Regular games</h2>
+  <section class="grid" aria-label="Regular games">
+    <a class="card" href="/drafts/needles-coming">
+      <div class="thumb"><img src="/drafts/needles-coming/thumb.jpg" alt="Needle's Coming: Dot skates across a spinning record"><span class="tag">Music</span><span class="tag draft">Draft</span></div>
+      <div class="body">
+        <h3>Needle's Coming</h3>
+        <p>Dot skates on records, and the needle is right behind her. Keep to the beat of a song made for the game.</p>
+        <div class="meta"><span>Rhythm</span><span>Touch or keyboard</span><span>Sound on</span></div>
+        <span class="play">&#9654; Play</span>
+      </div>
+    </a>
+    <a class="card" href="/drafts/full-tilt-terrace">
+      <div class="thumb"><img src="/drafts/full-tilt-terrace/thumb.jpg" alt="Full Tilt Terrace: a runaway house races down a hill"><span class="tag">Racing</span><span class="tag draft">Draft</span></div>
+      <div class="body">
+        <h3>Full Tilt Terrace</h3>
+        <p>Your house has come loose and there is no steering wheel. Shove the furniture, lean the whole house, and race three neighbors to the harbor.</p>
+        <div class="meta"><span>Racing</span><span>Touch or keyboard</span></div>
+        <span class="play">&#9654; Play</span>
+      </div>
+    </a>
+    <a class="card" href="/drafts/hyperdrift">
+      <div class="thumb"><span class="icon" aria-hidden="true">&#127950;&#65039;</span><span class="tag">Racing</span><span class="tag draft">Draft</span></div>
+      <div class="body">
+        <h3>Hyperdrift</h3>
+        <p>A fast neon racer on a rolling track. Drift through the bends and chase your best score.</p>
+        <div class="meta"><span>Racing</span><span>Touch or keyboard</span></div>
+        <span class="play">&#9654; Play</span>
+      </div>
+    </a>
+  </section>
+
+  <h2 class="section">Educational</h2>
+  <section class="grid" aria-label="Educational games">
+    <a class="card" href="/drafts/captain-crust">
+      <div class="thumb"><img src="/drafts/captain-crust/thumb.jpg" alt="Captain Crust: a pizza ship serving sea monsters"><span class="tag">Fractions</span><span class="tag draft">Draft</span></div>
+      <div class="body">
+        <h3>Captain Crust</h3>
+        <p>The sea is full of hungry monsters. Drag pizza slices onto each plate to serve the exact fraction they ordered, then ring the bell.</p>
+        <div class="meta"><span>Fractions</span><span>Ages 7+</span><span>Touch or mouse</span></div>
+        <span class="play">&#9654; Play</span>
+      </div>
+    </a>
+  </section>
+
+  <footer>Drafts are not listed on the main page yet. Progress in each game is saved on this device only.</footer>
+</main>
+</body>
+</html>
