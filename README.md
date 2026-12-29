@@ -20,6 +20,10 @@ No sign-up, no ads, no tracking. Every game runs in any modern browser, and the 
 | [Fraction Pizza](fraction-pizza.html) **(new)** | Fractions: serve, compare, match and add slices | 8+ | Mouse or touch |
 | [Letter Lagoon](letter-lagoon.html) **(new)** | Early letters: pop, match big and little, first sounds | 3-6 | Mouse or touch |
 
+### Drafts and playtests
+
+Games still in progress live under [`drafts/`](drafts/) and are not linked from the main page yet. The site serves them at `/drafts`, grouped as regular games first, then educational. Each draft is one self-contained `index.html` that needs no sign-in and no network once loaded, so it plays on a tablet or phone. The `/drafts/*` pages get a slightly wider security policy in `vercel.json` (fonts, images and sound decoded inside the page), because the 3D drafts unpack their files in the browser.
+
 ### Plumber Typing
 
 ![Plumber Typing](docs/screenshots/plumber-typing.png)
