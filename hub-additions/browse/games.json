@@ -1,0 +1,852 @@
+{
+ "sections": {
+  "classic": {
+   "title": "Classic Games",
+   "rows": [
+    [
+     "arcade",
+     "Arcade classics"
+    ],
+    [
+     "party",
+     "Party classics · Pass & Play"
+    ],
+    [
+     "d-classic",
+     "New classics in progress"
+    ]
+   ]
+  },
+  "educational": {
+   "title": "Educational Games",
+   "rows": [
+    [
+     "d-edu",
+     "New in progress"
+    ],
+    [
+     "subj:Math",
+     "Math"
+    ],
+    [
+     "subj:Typing",
+     "Typing"
+    ],
+    [
+     "subj:Spelling & Words",
+     "Spelling & Words"
+    ],
+    [
+     "subj:Reading & Language",
+     "Reading & Language"
+    ],
+    [
+     "subj:Science",
+     "Science"
+    ],
+    [
+     "subj:Geography & Social",
+     "Geography & Social"
+    ],
+    [
+     "subj:Time & Calendar",
+     "Time & Calendar"
+    ],
+    [
+     "subj:Logic",
+     "Logic"
+    ]
+   ]
+  },
+  "originals": {
+   "title": "Our Own Video Games",
+   "rows": [
+    [
+     "claude",
+     "Claude’s builds"
+    ],
+    [
+     "demos",
+     "Our demos"
+    ],
+    [
+     "d-orig-other",
+     "Originals in progress"
+    ]
+   ]
+  },
+  "drafts": {
+   "title": "Drafts / In progress",
+   "rows": [
+    [
+     "d-classic",
+     "Classic games"
+    ],
+    [
+     "d-orig",
+     "Original games"
+    ],
+    [
+     "d-edu",
+     "Educational"
+    ]
+   ]
+  }
+ },
+ "games": [
+  {
+   "id": "star-swarm",
+   "title": "Star Swarm",
+   "href": "/classic/star-swarm/",
+   "genre": "Space shooter",
+   "mode": "Solo",
+   "players": "1 player",
+   "desc": "Galaga-style shooter, one stage, with on-screen touch controls.",
+   "row": "arcade"
+  },
+  {
+   "id": "pond-hopper",
+   "title": "Pond Hopper",
+   "href": "/classic/pond-hopper/",
+   "genre": "Road-crossing arcade",
+   "mode": "Solo",
+   "players": "1 player",
+   "desc": "Frogger-style hopper, one level, with on-screen touch controls.",
+   "row": "arcade"
+  },
+  {
+   "id": "party-quiz",
+   "title": "Jack Frost's Holiday Quiz Show",
+   "href": "https://holiday-party-box.vercel.app/pass/quiz",
+   "genre": "Trivia",
+   "mode": "Pass & Play",
+   "players": "2+ players",
+   "desc": "Holiday trivia quiz show.",
+   "row": "party"
+  },
+  {
+   "id": "party-wager",
+   "title": "Guess & Wager: Holiday Records",
+   "href": "https://holiday-party-box.vercel.app/pass/wager",
+   "genre": "Guess and bet",
+   "mode": "Pass & Play",
+   "players": "2+ players",
+   "desc": "Guess-and-bet holiday records game.",
+   "row": "party"
+  },
+  {
+   "id": "party-fib",
+   "title": "Fib the Elf",
+   "href": "https://holiday-party-box.vercel.app/pass/fib",
+   "genre": "Bluffing",
+   "mode": "Pass & Play",
+   "players": "3+ players",
+   "desc": "Bluffing party game.",
+   "row": "party"
+  },
+  {
+   "id": "party-relay",
+   "title": "Reindeer Relay Dash",
+   "href": "https://holiday-party-box.vercel.app/pass/relay",
+   "genre": "Relay race",
+   "mode": "Pass & Play",
+   "players": "2+ players",
+   "desc": "Relay-style race game.",
+   "row": "party"
+  },
+  {
+   "id": "party-rescue",
+   "title": "Operation: Rescue Christmas",
+   "href": "https://holiday-party-box.vercel.app/pass/rescue",
+   "genre": "Co-op mission",
+   "mode": "Co-op",
+   "players": "2+ players",
+   "desc": "Cooperative mission game.",
+   "row": "party"
+  },
+  {
+   "id": "party-doodle",
+   "title": "Doodle the Halls",
+   "href": "https://holiday-party-box.vercel.app/pass/doodle",
+   "genre": "Draw and guess",
+   "mode": "Pass & Play",
+   "players": "3+ players",
+   "desc": "Drawing and guessing game.",
+   "row": "party"
+  },
+  {
+   "id": "party-snowball",
+   "title": "Snowball Blitz Arena",
+   "href": "https://holiday-party-box.vercel.app/pass/snowball",
+   "genre": "Arena action",
+   "mode": "Solo",
+   "players": "1 player",
+   "desc": "Solo arena action game.",
+   "row": "party"
+  },
+  {
+   "id": "party-mystery",
+   "title": "The Mistletoe Manor Mystery",
+   "href": "https://holiday-party-box.vercel.app/pass/mystery",
+   "genre": "Mystery",
+   "mode": "Pass & Play",
+   "players": "2+ players",
+   "desc": "Mystery deduction game.",
+   "row": "party"
+  },
+  {
+   "id": "party-carol",
+   "title": "Carol Clash Karaoke",
+   "href": "https://holiday-party-box.vercel.app/pass/carol",
+   "genre": "Karaoke",
+   "mode": "Pass & Play",
+   "players": "2+ players",
+   "desc": "Karaoke sing-off game.",
+   "row": "party"
+  },
+  {
+   "id": "plumber-typing",
+   "title": "Plumber Typing",
+   "href": "https://learning-arcade-theta.vercel.app/plumber-typing.html",
+   "genre": "Typing",
+   "mode": "Solo",
+   "players": "1 player",
+   "desc": "Touch-typing practice with a plumber theme.",
+   "row": "subj:Typing"
+  },
+  {
+   "id": "mathman",
+   "title": "MathMan",
+   "href": "https://learning-arcade-theta.vercel.app/mathman.html",
+   "genre": "Math",
+   "mode": "Solo",
+   "players": "1 player",
+   "desc": "Maze-chase game that drills math facts.",
+   "row": "subj:Math"
+  },
+  {
+   "id": "math-blaster",
+   "title": "Math Blaster",
+   "href": "https://learning-arcade-theta.vercel.app/math-blaster.html",
+   "genre": "Math",
+   "mode": "Solo",
+   "players": "1 player",
+   "desc": "Fast arithmetic practice, arcade style.",
+   "row": "subj:Math"
+  },
+  {
+   "id": "spelling-bee",
+   "title": "Spelling Bee",
+   "href": "https://learning-arcade-theta.vercel.app/spelling-bee.html",
+   "genre": "Spelling & Words",
+   "mode": "Solo",
+   "players": "1 player",
+   "desc": "Spelling practice game.",
+   "row": "subj:Spelling & Words"
+  },
+  {
+   "id": "geoquest",
+   "title": "GeoQuest",
+   "href": "https://learning-arcade-theta.vercel.app/geoquest.html",
+   "genre": "Geography & Social",
+   "mode": "Solo",
+   "players": "1 player",
+   "desc": "Geography exploration and quiz game.",
+   "row": "subj:Geography & Social"
+  },
+  {
+   "id": "clock-tower",
+   "title": "Clock Tower",
+   "href": "https://learning-arcade-theta.vercel.app/clock-tower.html",
+   "genre": "Time & Calendar",
+   "mode": "Solo",
+   "players": "1 player",
+   "desc": "Telling-time practice game.",
+   "row": "subj:Time & Calendar"
+  },
+  {
+   "id": "counting-critters",
+   "title": "Counting Critters",
+   "href": "https://learning-arcade-theta.vercel.app/counting-critters.html",
+   "genre": "Math",
+   "mode": "Solo",
+   "players": "1 player",
+   "desc": "Counting practice with animal characters.",
+   "row": "subj:Math"
+  },
+  {
+   "id": "fraction-pizza",
+   "title": "Fraction Pizza",
+   "href": "https://learning-arcade-theta.vercel.app/fraction-pizza.html",
+   "genre": "Math",
+   "mode": "Solo",
+   "players": "1 player",
+   "desc": "Fractions practice using a pizza-slicing theme.",
+   "row": "subj:Math"
+  },
+  {
+   "id": "letter-lagoon",
+   "title": "Letter Lagoon",
+   "href": "https://learning-arcade-theta.vercel.app/letter-lagoon.html",
+   "genre": "Reading & Language",
+   "mode": "Solo",
+   "players": "1 player",
+   "desc": "Early-letters recognition game.",
+   "row": "subj:Reading & Language"
+  },
+  {
+   "id": "math-quest-runner",
+   "title": "Math Quest Runner",
+   "href": "https://zaarnno-dev-hub-dot.github.io/math-quest-runner/",
+   "genre": "Math",
+   "mode": "Solo",
+   "players": "1 player",
+   "desc": "Math platformer for grades 1 through 5.",
+   "row": "subj:Math"
+  },
+  {
+   "id": "bug-census",
+   "title": "Bug Census",
+   "href": "https://arcade-games-two.vercel.app/bug-census.html",
+   "genre": "Science",
+   "mode": "Solo",
+   "players": "1 player",
+   "desc": "Insect identification and counting game.",
+   "row": "subj:Science"
+  },
+  {
+   "id": "calendar-quest",
+   "title": "Calendar Quest",
+   "href": "https://arcade-games-two.vercel.app/calendar-quest.html",
+   "genre": "Time & Calendar",
+   "mode": "Solo",
+   "players": "1 player",
+   "desc": "Calendar and date-reading practice game.",
+   "row": "subj:Time & Calendar"
+  },
+  {
+   "id": "color-lab",
+   "title": "Color Lab",
+   "href": "https://arcade-games-two.vercel.app/color-lab.html",
+   "genre": "Science",
+   "mode": "Solo",
+   "players": "1 player",
+   "desc": "Color mixing and identification game.",
+   "row": "subj:Science"
+  },
+  {
+   "id": "habitat-hunt",
+   "title": "Habitat Hunt",
+   "href": "https://arcade-games-two.vercel.app/habitat-hunt.html",
+   "genre": "Science",
+   "mode": "Solo",
+   "players": "1 player",
+   "desc": "Animal habitat matching game.",
+   "row": "subj:Science"
+  },
+  {
+   "id": "logic-bots",
+   "title": "Logic Bots",
+   "href": "https://arcade-games-two.vercel.app/logic-bots.html",
+   "genre": "Logic",
+   "mode": "Solo",
+   "players": "1 player",
+   "desc": "Step-by-step logic puzzle game.",
+   "row": "subj:Logic"
+  },
+  {
+   "id": "map-mixup",
+   "title": "Map Mixup",
+   "href": "https://arcade-games-two.vercel.app/map-mixup.html",
+   "genre": "Geography & Social",
+   "mode": "Solo",
+   "players": "1 player",
+   "desc": "Map-reading and geography matching game.",
+   "row": "subj:Geography & Social"
+  },
+  {
+   "id": "opposites-orchard",
+   "title": "Opposites Orchard",
+   "href": "https://arcade-games-two.vercel.app/opposites-orchard.html",
+   "genre": "Reading & Language",
+   "mode": "Solo",
+   "players": "1 player",
+   "desc": "Opposites and vocabulary matching game.",
+   "row": "subj:Reading & Language"
+  },
+  {
+   "id": "planet-parade",
+   "title": "Planet Parade",
+   "href": "https://arcade-games-two.vercel.app/planet-parade.html",
+   "genre": "Science",
+   "mode": "Solo",
+   "players": "1 player",
+   "desc": "Solar system and planets learning game.",
+   "row": "subj:Science"
+  },
+  {
+   "id": "plate-planner",
+   "title": "Plate Planner",
+   "href": "https://arcade-games-two.vercel.app/plate-planner.html",
+   "genre": "Science",
+   "mode": "Solo",
+   "players": "1 player",
+   "desc": "Healthy-eating and food-group planning game.",
+   "row": "subj:Science"
+  },
+  {
+   "id": "pocket-month",
+   "title": "Pocket Month",
+   "href": "https://arcade-games-two.vercel.app/pocket-month.html",
+   "genre": "Time & Calendar",
+   "mode": "Solo",
+   "players": "1 player",
+   "desc": "Months-of-the-year practice game.",
+   "row": "subj:Time & Calendar"
+  },
+  {
+   "id": "punctuation-patrol",
+   "title": "Punctuation Patrol",
+   "href": "https://arcade-games-two.vercel.app/punctuation-patrol.html",
+   "genre": "Reading & Language",
+   "mode": "Solo",
+   "players": "1 player",
+   "desc": "Punctuation and grammar practice game.",
+   "row": "subj:Reading & Language"
+  },
+  {
+   "id": "rhythm-reader",
+   "title": "Rhythm Reader",
+   "href": "https://arcade-games-two.vercel.app/rhythm-reader.html",
+   "genre": "Reading & Language",
+   "mode": "Solo",
+   "players": "1 player",
+   "desc": "Reading-fluency and rhythm practice game.",
+   "row": "subj:Reading & Language"
+  },
+  {
+   "id": "shape-shifter",
+   "title": "Shape Shifter",
+   "href": "https://arcade-games-two.vercel.app/shape-shifter.html",
+   "genre": "Math",
+   "mode": "Solo",
+   "players": "1 player",
+   "desc": "Shapes and geometry matching game.",
+   "row": "subj:Math"
+  },
+  {
+   "id": "story-sequencer",
+   "title": "Story Sequencer",
+   "href": "https://arcade-games-two.vercel.app/story-sequencer.html",
+   "genre": "Reading & Language",
+   "mode": "Solo",
+   "players": "1 player",
+   "desc": "Story order and sequencing game.",
+   "row": "subj:Reading & Language"
+  },
+  {
+   "id": "weather-wizards",
+   "title": "Weather Wizards",
+   "href": "https://arcade-games-two.vercel.app/weather-wizards.html",
+   "genre": "Science",
+   "mode": "Solo",
+   "players": "1 player",
+   "desc": "Weather patterns and seasons game.",
+   "row": "subj:Science"
+  },
+  {
+   "id": "word-builder",
+   "title": "Word Builder",
+   "href": "https://arcade-games-two.vercel.app/word-builder.html",
+   "genre": "Spelling & Words",
+   "mode": "Solo",
+   "players": "1 player",
+   "desc": "Word-building and vocabulary game.",
+   "row": "subj:Spelling & Words"
+  },
+  {
+   "id": "math-drop",
+   "title": "Math Drop",
+   "href": "https://math-falling-equations-v2.vercel.app/",
+   "genre": "Math",
+   "mode": "Solo",
+   "players": "1 player",
+   "desc": "Falling-equations arithmetic game for grades 2 through 5.",
+   "row": "subj:Math"
+  },
+  {
+   "id": "little-toll",
+   "title": "Little Toll",
+   "href": "https://little-toll-demo.vercel.app/",
+   "genre": "Action",
+   "mode": "Solo",
+   "players": "1 player",
+   "desc": "Original playable demo game.",
+   "guess": true,
+   "row": "demos"
+  },
+  {
+   "id": "pocket-grind",
+   "title": "Pocket Grind",
+   "href": "https://pocket-grind-demo.vercel.app/",
+   "genre": "Skate and billiards",
+   "mode": "Solo",
+   "players": "1 player",
+   "desc": "Original playable demo game.",
+   "guess": true,
+   "row": "demos"
+  },
+  {
+   "id": "ribbonfall",
+   "title": "Ribbonfall",
+   "href": "https://ribbonfall-demo.vercel.app/",
+   "genre": "Flight adventure",
+   "mode": "Solo",
+   "players": "1 player",
+   "desc": "Original playable demo with on-screen touch controls.",
+   "guess": true,
+   "row": "demos"
+  },
+  {
+   "id": "barrel-climb",
+   "title": "Barrel Climb",
+   "href": "/drafts/barrel-climb/",
+   "genre": "Platformer",
+   "mode": "Solo",
+   "players": "1 player",
+   "desc": "Climb the platforms and avoid the rolling barrels.",
+   "guess": true,
+   "draft": true,
+   "row": "d-classic"
+  },
+  {
+   "id": "tetra",
+   "title": "TETRA",
+   "href": "/drafts/tetra/",
+   "genre": "Falling-block puzzle",
+   "mode": "Solo",
+   "players": "1 player",
+   "desc": "Rotate and stack falling blocks to clear lines.",
+   "guess": true,
+   "draft": true,
+   "row": "d-classic"
+  },
+  {
+   "id": "breakout-blitz",
+   "title": "Breakout Blitz",
+   "href": "/drafts/breakout-blitz/",
+   "genre": "Brick breaker",
+   "mode": "Solo",
+   "players": "1 player",
+   "desc": "Bounce the ball off your paddle to break every brick.",
+   "guess": true,
+   "draft": true,
+   "row": "d-classic"
+  },
+  {
+   "id": "snake-byte",
+   "title": "Snake Byte",
+   "href": "/drafts/snake-byte/",
+   "genre": "Snake",
+   "mode": "Solo",
+   "players": "1 player",
+   "desc": "Guide the snake, collect food, and avoid running into yourself.",
+   "guess": true,
+   "draft": true,
+   "row": "d-classic"
+  },
+  {
+   "id": "plumber-run",
+   "title": "Plumber Run",
+   "href": "/drafts/plumber-run/",
+   "genre": "Platformer",
+   "mode": "Solo",
+   "players": "1 player",
+   "desc": "Run and jump through a classic platforming level.",
+   "guess": true,
+   "draft": true,
+   "row": "d-classic"
+  },
+  {
+   "id": "cyan-dash",
+   "title": "Cyan Dash",
+   "href": "/drafts/cyan-dash/",
+   "genre": "Runner",
+   "mode": "Solo",
+   "players": "1 player",
+   "desc": "Dash, dodge, and jump with on-screen touch controls.",
+   "guess": true,
+   "draft": true,
+   "row": "d-classic"
+  },
+  {
+   "id": "breach-point",
+   "title": "Breach Point",
+   "href": "/drafts/breach-point/",
+   "genre": "Action",
+   "mode": "Solo",
+   "players": "1 player",
+   "desc": "A classic-style action game with touch controls.",
+   "guess": true,
+   "draft": true,
+   "row": "d-classic"
+  },
+  {
+   "id": "bow-muncher",
+   "title": "Bow Muncher",
+   "href": "/drafts/bow-muncher/",
+   "genre": "Maze chase",
+   "mode": "Solo",
+   "players": "1 player",
+   "desc": "Navigate the maze and collect dots while avoiding chasers.",
+   "guess": true,
+   "draft": true,
+   "row": "d-classic"
+  },
+  {
+   "id": "needles-coming",
+   "title": "Needle's Coming",
+   "href": "/drafts/needles-coming/",
+   "genre": "Rhythm runner",
+   "mode": "Solo",
+   "players": "1 player",
+   "desc": "Dot skates on records, and the needle is right behind her. Keep to the beat.",
+   "cover": "covers/needles-coming.jpg",
+   "claude": true,
+   "draft": true,
+   "row": "d-orig"
+  },
+  {
+   "id": "full-tilt-terrace",
+   "title": "Full Tilt Terrace",
+   "href": "/drafts/full-tilt-terrace/",
+   "genre": "Physics racer",
+   "mode": "Solo vs 3 rivals",
+   "players": "1 player",
+   "desc": "Shove the furniture and lean your runaway house to race three neighbors to the harbor.",
+   "cover": "covers/full-tilt-terrace.jpg",
+   "claude": true,
+   "draft": true,
+   "row": "d-orig"
+  },
+  {
+   "id": "hyperdrift",
+   "title": "Hyperdrift",
+   "href": "/drafts/hyperdrift/",
+   "genre": "Synthwave racer",
+   "mode": "Solo",
+   "players": "1 player",
+   "desc": "A neon time-attack on a rolling track. Near misses build your combo.",
+   "cover": "covers/hyperdrift.jpg",
+   "claude": true,
+   "draft": true,
+   "row": "d-orig"
+  },
+  {
+   "id": "sunken-garden",
+   "title": "Sunken Garden campus",
+   "href": "/drafts/sunken-garden/",
+   "genre": "Office sim",
+   "mode": "Solo",
+   "players": "1 player",
+   "desc": "A 3D campus where each brick hall is a team of agents. Sample data.",
+   "cover": "covers/sunken-garden.jpg",
+   "claude": true,
+   "draft": true,
+   "row": "d-orig"
+  },
+  {
+   "id": "rosewindow",
+   "title": "Rosewindow",
+   "href": "/drafts/rosewindow/",
+   "genre": "Light puzzle platformer",
+   "mode": "Solo",
+   "players": "1 player",
+   "desc": "A stained-glass knight. Where light shines through you, color becomes solid ground.",
+   "guess": true,
+   "draft": true,
+   "row": "d-orig"
+  },
+  {
+   "id": "clockwork-menagerie",
+   "title": "Clockwork Menagerie",
+   "href": "/drafts/clockwork-menagerie/",
+   "genre": "Time puzzle",
+   "mode": "Solo",
+   "players": "1 player",
+   "desc": "Rewind, pause, and crank clockwork animals to solve five puzzle exhibits.",
+   "guess": true,
+   "draft": true,
+   "row": "d-orig"
+  },
+  {
+   "id": "little-toll-upgrade",
+   "title": "Little Toll (upgraded)",
+   "href": "/drafts/little-toll-upgrade/",
+   "genre": "Action",
+   "mode": "Solo",
+   "players": "1 player",
+   "desc": "Swing a living cathedral bell through stained glass and ring out the ghosts.",
+   "guess": true,
+   "draft": true,
+   "row": "d-orig"
+  },
+  {
+   "id": "pocket-grind-upgrade",
+   "title": "Pocket Grind (upgraded)",
+   "href": "/drafts/pocket-grind-upgrade/",
+   "genre": "Skate and billiards",
+   "mode": "Solo",
+   "players": "1 player",
+   "desc": "Grind neon rails and pot billiard balls in a rooftop score chase.",
+   "guess": true,
+   "draft": true,
+   "row": "d-orig"
+  },
+  {
+   "id": "ribbonfall-upgrade",
+   "title": "Ribbonfall (upgraded)",
+   "href": "/drafts/ribbonfall-upgrade/",
+   "genre": "Flight adventure",
+   "mode": "Solo",
+   "players": "1 player",
+   "desc": "Loop the flock and ride the strand across a crimson basin.",
+   "guess": true,
+   "draft": true,
+   "row": "d-orig"
+  },
+  {
+   "id": "rockstar-robots",
+   "title": "Rockstar Robots",
+   "href": "/drafts/rockstar-robots/",
+   "genre": "Music sim",
+   "mode": "Solo",
+   "players": "1 player",
+   "desc": "Build a robot band, play music rounds, and tour different venues.",
+   "guess": true,
+   "draft": true,
+   "row": "d-orig"
+  },
+  {
+   "id": "captain-crust",
+   "title": "Captain Crust",
+   "href": "/drafts/captain-crust/",
+   "genre": "Fractions",
+   "mode": "Solo",
+   "players": "1 player",
+   "desc": "Drag pizza slices onto plates to serve sea monsters the exact fractions they ordered.",
+   "cover": "covers/captain-crust.jpg",
+   "claude": true,
+   "draft": true,
+   "row": "d-edu"
+  },
+  {
+   "id": "kip-cinderhop",
+   "title": "Kip Cinderhop and the Broken Mile",
+   "href": "/drafts/kip-cinderhop/",
+   "genre": "Fractions platformer",
+   "mode": "Solo",
+   "players": "1 player",
+   "desc": "Hop across broken paths and practice fractions.",
+   "guess": true,
+   "draft": true,
+   "row": "d-edu"
+  },
+  {
+   "id": "code-critters",
+   "title": "Code Critters: Logic Lagoon",
+   "href": "/drafts/code-critters/",
+   "genre": "Coding logic",
+   "mode": "Solo",
+   "players": "1 player",
+   "desc": "Arrange command pearls to guide reef critters and restore the lagoon.",
+   "guess": true,
+   "draft": true,
+   "row": "d-edu"
+  },
+  {
+   "id": "chiptune-academy",
+   "title": "Chiptune Academy",
+   "href": "/drafts/chiptune-academy/",
+   "genre": "Music lessons",
+   "mode": "Solo",
+   "players": "1 player",
+   "desc": "Learn music by making chiptune sounds. Free preview, lessons 1 to 3.",
+   "guess": true,
+   "draft": true,
+   "row": "d-edu"
+  },
+  {
+   "id": "math-runner",
+   "title": "Math Runner",
+   "href": "/drafts/math-runner/",
+   "genre": "Math runner",
+   "mode": "Solo",
+   "players": "1 player",
+   "desc": "Run through the jungle and solve math problems.",
+   "guess": true,
+   "draft": true,
+   "row": "d-edu"
+  },
+  {
+   "id": "clock-coin-shop",
+   "title": "Clock & Coin Shop",
+   "href": "/drafts/clock-coin-shop/",
+   "genre": "Time and money",
+   "mode": "Solo",
+   "players": "1 player",
+   "desc": "Read and set a clock, count coins, and pay exact prices.",
+   "guess": true,
+   "draft": true,
+   "row": "d-edu"
+  },
+  {
+   "id": "letter-pond",
+   "title": "Letter Pond",
+   "href": "/drafts/letter-pond/",
+   "genre": "Letters and sounds",
+   "mode": "Solo",
+   "players": "1 player",
+   "desc": "Help Pip the bunny hop across lily pads and learn letters and sounds.",
+   "guess": true,
+   "draft": true,
+   "row": "d-edu"
+  },
+  {
+   "id": "number-garden",
+   "title": "Number Garden",
+   "href": "/drafts/number-garden/",
+   "genre": "Counting",
+   "mode": "Solo",
+   "players": "1 player",
+   "desc": "Count, add, subtract, and skip-count in the garden.",
+   "guess": true,
+   "draft": true,
+   "row": "d-edu"
+  },
+  {
+   "id": "shape-train",
+   "title": "Shape & Pattern Train",
+   "href": "/drafts/shape-train/",
+   "genre": "Shapes and patterns",
+   "mode": "Solo",
+   "players": "1 player",
+   "desc": "Match shapes and colors, count sides, and complete patterns.",
+   "guess": true,
+   "draft": true,
+   "row": "d-edu"
+  },
+  {
+   "id": "atlantic-crossing",
+   "title": "Atlantic Crossing (1600 to 1750)",
+   "href": "/drafts/atlantic-crossing/",
+   "genre": "History sim",
+   "mode": "Solo",
+   "players": "1 player",
+   "desc": "A history simulation about crossing the Atlantic.",
+   "guess": true,
+   "draft": true,
+   "row": "d-edu"
+  }
+ ]
+}

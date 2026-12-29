@@ -27,3 +27,12 @@ Check after deploy:
 - Report back: the deployed commit, that the test row appeared and was deleted, and where the read key is stored.
 
 Reading the sheet: `/api/feedback?key=...&format=csv` opens as a spreadsheet (time, game, name, notes, page, device). Spam guards: hidden honeypot field, forms sent in under 1.5 s are dropped, length caps, no sign-in. Function logs one line per save (`feedback.saved`) for metrics.
+
+## 3. Netflix-style section pages (asked 9:23 PM ET Dec 28)
+Files in `browse/`: `browse.js`, `browse.css`, `games.json`, `covers/`. Copy the folder to the hub root as `/browse/`.
+- Replace the body of each section page (/classic/, /educational/, /originals/, /drafts/) with `section-template.html`, setting `data-section` to classic, educational, originals or drafts. Keep the old pages in git history.
+- Each section shows one big featured game, then swipeable rows of tiles: cover, title, "genre · mode · players", and a short line.
+- `games.json` holds every game: title, href, genre, mode, players, desc, row, and optional cover, claude, draft, guess. 69 games are in it now, copied from the live hub on Dec 28 9:25 PM ET. Add new games there.
+- Covers: only Claude's five have art. Please add a 16:9 screenshot (about 720 px wide, JPEG) for each of your games in `browse/covers/<id>.jpg` and set "cover" in games.json; tiles without one show a colored title card.
+- "guess": true marks games whose genre or player count Claude guessed (most drafts and the three demos). Please correct them from the games and remove the flag.
+- Preview of the look: the user has it as a private Claude page.
